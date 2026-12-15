@@ -17,7 +17,7 @@ This repository represents the **Day-1 (50%) milestone**: a verified backend API
 | **Seed & Database** | Idempotent MongoDB seeder (`2` users, `4` runbooks, `8` incidents `INC-101`–`INC-108`, chronological timeline events) | Additional historical postmortem fixtures if needed |
 | **Frontend UI** | Dark-slate SRE console shell, Login (with 1-click Demo Login), Register, Protected Routes, and live **Operations Command Center** dashboard | Full `/incidents` filterable queue + Declare modal, `/incidents/:id` timeline & status transition workspace, `/runbooks` & `/runbooks/:id` markdown/checklist playbook console |
 | **Testing & QA** | Server unit & integration Vitest suite (`opspulse_test`), Client Vitest + RTL suite, Vite production build | Expanded Day-2 UI integration tests & full end-to-end verification |
-| **CodeZero (`frigga.code0`)** | Checkpoints 1–2 ready for immediate VS Code verification on Day-1 backend & SLA modules | Checkpoints 3–5 scheduled for Day-2 UI, test expansion, and Visual Git Client workflow |
+| **CodeZero (`frigga.code0`)** | Checkpoints 1–2 completed in VS Code on Day-1 SLA, error middleware, schema indexes & unit tests | Checkpoints 3–5 scheduled for Day-2 UI, test expansion, and Visual Git Client workflow |
 
 ---
 
@@ -78,7 +78,7 @@ Frigga_Assignment/
         ├── routes/                    # /api/auth, /api/incidents, /api/runbooks, /api/analytics
         ├── seed/seedData.js           # Idempotent MongoDB seed runner
         ├── services/slaService.js     # Pure SLA windows, transition matrix, evaluateSla()
-        ├── tests/                     # slaService unit tests & MongoDB integration tests (opspulse_test)
+        ├── tests/                     # slaService & errorMiddleware unit tests plus MongoDB integration tests (opspulse_test)
         ├── utils/                     # ApiError, asyncHandler, JWT sign/verify helpers
         └── validators/                # Zod schemas for auth, incidents, and runbooks
 ```
@@ -230,14 +230,21 @@ npm run dev:client
 
 ## AI Development Experience — CodeZero (`frigga.code0`)
 
-This project is structured around **5 CodeZero (`frigga.code0`) checkpoints** inside VS Code to guide review, verification, test coverage, and Git delivery across Day 1 and Day 2:
+This project uses **5 CodeZero (`frigga.code0`) checkpoints** inside VS Code across Day 1 and Day 2 for architecture trace, optimization review, test verification, UI generation, and Git delivery:
 
-| Checkpoint | Phase | Target Scope & Planned CodeZero Workflow | Status |
+| Checkpoint | Phase | Scope & Outcome | Status |
 | :--- | :--- | :--- | :--- |
-| **Checkpoint 1** | **Day 1 (Ready for VS Code Verification)** | Inline CodeZero review and optimization audit of the pure SLA policy engine (`server/src/services/slaService.js`) and Express Zod/Mongoose error normalization (`server/src/middleware/errorMiddleware.js`). | Ready for immediate VS Code verification |
-| **Checkpoint 2** | **Day 1 (Ready for VS Code Verification)** | CodeZero explanation and edge-case audit across the MongoDB schema contracts (`Incident`, `IncidentEvent`, `Runbook`, `User`) and backend integration test helpers (`server/src/tests/`). | Ready for immediate VS Code verification |
+| **Checkpoint 1** | **Day 1 (Completed)** | CodeZero traced `server/src/services/slaService.js` + `server/src/controllers/analyticsController.js` and audited `server/src/middleware/errorMiddleware.js`, adding `VersionError` (`409 CONFLICT`) and `entity.too.large` (`413 PAYLOAD_TOO_LARGE`) normalization branches. | Completed |
+| **Checkpoint 2** | **Day 1 (Completed)** | CodeZero audited the Mongoose schema contracts (`Incident`, `IncidentEvent`, `Runbook`, `User`) and added indexes on `IncidentEvent.actor` and `Incident` (`updatedAt: -1`, SLA due-date targets), followed by index tightening and pure Vitest unit coverage in `server/src/tests/errorMiddleware.test.js`. | Completed |
 | **Checkpoint 3** | **Day 2 (Scheduled)** | CodeZero-assisted React UI generation for the full filterable Incident Queue (`/incidents`), Incident Detail remediation timeline (`/incidents/:id`), and Runbook Playbook checklist viewer (`/runbooks/:id`). | Scheduled for Day 2 |
 | **Checkpoint 4** | **Day 2 (Scheduled)** | CodeZero test generation and regression review covering Day-2 CRUD modals, status transition controls, runbook linking, and frontend integration scenarios. | Scheduled for Day 2 |
 | **Checkpoint 5** | **Day 2 (Scheduled)** | CodeZero Visual Git Client inspection for Day-2 diff review, staging hygiene checks, and final milestone release commit/push. | Scheduled for Day 2 |
 
-> **Note:** Checkpoints 1–2 are prepared on the committed Day-1 codebase for direct verification inside the VS Code `frigga.code0` extension; Checkpoints 3–5 will be executed during Day-2 development.
+### Checkpoints 1–2 Verification & Tightening Notes
+
+- **CodeZero Trace & Edits:** Traced SLA evaluation from `slaService.js` into `analyticsController.js`, added `VersionError` (`409 CONFLICT` with `{ version }`) and `entity.too.large` (`413 PAYLOAD_TOO_LARGE`) handlers to `server/src/middleware/errorMiddleware.js`, and added `actor` indexing on `server/src/models/IncidentEvent.js` plus timestamp/SLA indexing on `server/src/models/Incident.js`.
+- **Intentional SLA Behavior Confirmed:** Verified that `evaluateSla()` returning `ackBreached: true` alongside `activeTarget: 'resolve'` (`on_track` or `at_risk`) in `server/src/services/slaService.js` is intentional rather than a bug: once a late-acknowledged incident enters `investigating`/`mitigated`, historical `ackBreached` stays `true` while live SLA countdown tracks `resolveDueAt`.
+- **Index Coverage Tightened:** Cross-checking `SORT_FIELD_MAP` in `server/src/controllers/incidentController.js` caught that a compound `{ 'slaTargets.ackDueAt': 1, 'slaTargets.resolveDueAt': 1 }` index would not serve standalone `resolveDueAt` sorts (`sort=resolveDueAt` / `-resolveDueAt`). Split it into standalone indexes (`slaTargets.ackDueAt: 1`, `slaTargets.resolveDueAt: 1`, `createdAt: -1`, `updatedAt: -1`) in `server/src/models/Incident.js`.
+- **Vitest Root Failure Diagnosis & Unit Coverage:** Diagnosed why running `npx vitest run` at the workspace root failed client JSX tests (root lacks the `environment: 'jsdom'`, `@vitejs/plugin-react`, and `setupFiles` configuration in `client/vite.config.js`, so client tests must run via `npm --prefix client test`), and added dedicated DB-free unit tests in `server/src/tests/errorMiddleware.test.js` covering `VersionError`, `entity.too.large` (with `limit`, `length` fallback, and omitted), `entity.parse.failed`, `CastError`, and duplicate key `11000`.
+
+> **Note:** Checkpoints 1–2 are complete and verified on the Day-1 codebase; Checkpoints 3–5 remain scheduled for Day-2 development.

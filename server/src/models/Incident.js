@@ -101,5 +101,9 @@ const incidentSchema = new mongoose.Schema(
 );
 
 incidentSchema.index({ status: 1, severity: 1, createdAt: -1 });
+incidentSchema.index({ createdAt: -1 });
+incidentSchema.index({ updatedAt: -1 });
+incidentSchema.index({ 'slaTargets.ackDueAt': 1 });
+incidentSchema.index({ 'slaTargets.resolveDueAt': 1 });
 
 export const Incident = mongoose.model('Incident', incidentSchema);

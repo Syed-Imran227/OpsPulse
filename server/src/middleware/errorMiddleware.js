@@ -73,6 +73,20 @@ export function errorMiddleware(err, _req, res, _next) {
       );
   }
 
+  if (err?.name === 'VersionError') {
+    return res
+      .status(409)
+      .json(formatErrorPayload('CONFLICT', 'Resource was modified by another request', { version: err.version }));
+  }
+
+  if (err?.type === 'entity.too.large') {
+    const limit = err.limit ?? err.length;
+    const details = limit !== undefined ? { limit } : undefined;
+    return res
+      .status(413)
+      .json(formatErrorPayload('PAYLOAD_TOO_LARGE', 'Request payload exceeds size limit', details));
+  }
+
   if (err?.type === 'entity.parse.failed') {
     return res
       .status(400)

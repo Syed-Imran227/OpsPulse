@@ -12,6 +12,7 @@ const incidentEventSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       default: null,
+      index: true,
     },
     eventType: {
       type: String,
