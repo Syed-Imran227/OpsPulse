@@ -1,0 +1,18 @@
+{
+  "name": "opspulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OpsPulse — Cloud Incident Command & SLA Runbook Console",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev": "node -e \"const { spawn } = require('child_process'); const procs = ['server', 'client'].map((dir) => spawn('npm', ['--prefix', dir, 'run', 'dev'], { stdio: 'inherit', shell: true })); const shutdown = () => { procs.forEach((p) => p.kill()); process.exit(0); }; process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
+  }
+}
