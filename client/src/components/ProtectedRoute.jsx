@@ -8,10 +8,10 @@ export function ProtectedRoute({ children }) {
 
   if (initializing) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 text-slate-300">
-        <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/80 px-5 py-3.5 shadow-lg">
-          <Activity className="h-5 w-5 animate-pulse text-cyan-400" aria-hidden="true" />
-          <span className="font-mono text-xs tracking-wide text-slate-300">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 text-zinc-600">
+        <div className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-white px-5 py-3.5 shadow-xs">
+          <Activity className="h-4.5 w-4.5 animate-pulse text-indigo-600" aria-hidden="true" />
+          <span className="font-mono text-xs tracking-wide text-zinc-600">
             Restoring OpsPulse command session...
           </span>
         </div>

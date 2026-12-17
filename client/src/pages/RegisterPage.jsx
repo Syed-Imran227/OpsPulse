@@ -63,47 +63,37 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-10 text-slate-100">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-25"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.16), transparent 55%), linear-gradient(to right, rgba(30, 41, 59, 0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(30, 41, 59, 0.45) 1px, transparent 1px)',
-          backgroundSize: '100% 100%, 40px 40px, 40px 40px',
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 w-full max-w-md">
+    <div className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 py-10 text-zinc-900">
+      <div className="w-full max-w-md">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-500/40 bg-cyan-500/15 text-cyan-300">
-            <Activity className="h-6 w-6" aria-hidden="true" />
+          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-xs">
+            <Activity className="h-5.5 w-5.5" aria-hidden="true" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Register Responder</h1>
-          <p className="mt-1.5 text-sm text-slate-400">
+          <h1 className="text-xl font-semibold tracking-tight text-zinc-900">Register Responder</h1>
+          <p className="mt-1 text-sm text-zinc-600">
             Create your OpsPulse operator account to triage incidents &amp; runbooks
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-800/90 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-md sm:p-7">
+        <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-xs sm:p-7">
           {apiError ? (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-2.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-3 text-xs text-rose-200"
+              className="mb-5 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-xs text-rose-700"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
               <span>{apiError}</span>
             </div>
           ) : null}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div>
-              <label htmlFor="name" className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label htmlFor="name" className="mb-1.5 block text-xs font-medium text-zinc-700">
                 Full Name
               </label>
               <div className="relative">
                 <User
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400"
                   aria-hidden="true"
                 />
                 <input
@@ -118,25 +108,25 @@ export function RegisterPage() {
                   }}
                   placeholder="Alex Rivera"
                   aria-invalid={Boolean(fieldErrors.name)}
-                  className={`w-full rounded-lg border bg-slate-950/90 py-2.5 pr-3 pl-9 text-sm text-slate-100 placeholder-slate-500 focus:outline-none ${
+                  className={`w-full rounded-md border bg-white py-2 pr-3 pl-9 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:outline-none ${
                     fieldErrors.name
-                      ? 'border-rose-500/60 focus:border-rose-400'
-                      : 'border-slate-800 focus:border-cyan-500/60'
+                      ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
+                      : 'border-zinc-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15'
                   }`}
                 />
               </div>
               {fieldErrors.name ? (
-                <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.name}</p>
+                <p className="mt-1.5 text-xs text-rose-600">{fieldErrors.name}</p>
               ) : null}
             </div>
 
             <div>
-              <label htmlFor="reg-email" className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label htmlFor="reg-email" className="mb-1.5 block text-xs font-medium text-zinc-700">
                 Work Email
               </label>
               <div className="relative">
                 <Mail
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400"
                   aria-hidden="true"
                 />
                 <input
@@ -151,25 +141,25 @@ export function RegisterPage() {
                   }}
                   placeholder="alex@opspulse.dev"
                   aria-invalid={Boolean(fieldErrors.email)}
-                  className={`w-full rounded-lg border bg-slate-950/90 py-2.5 pr-3 pl-9 text-sm text-slate-100 placeholder-slate-500 focus:outline-none ${
+                  className={`w-full rounded-md border bg-white py-2 pr-3 pl-9 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:outline-none ${
                     fieldErrors.email
-                      ? 'border-rose-500/60 focus:border-rose-400'
-                      : 'border-slate-800 focus:border-cyan-500/60'
+                      ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
+                      : 'border-zinc-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15'
                   }`}
                 />
               </div>
               {fieldErrors.email ? (
-                <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.email}</p>
+                <p className="mt-1.5 text-xs text-rose-600">{fieldErrors.email}</p>
               ) : null}
             </div>
 
             <div>
-              <label htmlFor="reg-password" className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label htmlFor="reg-password" className="mb-1.5 block text-xs font-medium text-zinc-700">
                 Password
               </label>
               <div className="relative">
                 <Lock
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400"
                   aria-hidden="true"
                 />
                 <input
@@ -184,25 +174,25 @@ export function RegisterPage() {
                   }}
                   placeholder="Minimum 6 characters"
                   aria-invalid={Boolean(fieldErrors.password)}
-                  className={`w-full rounded-lg border bg-slate-950/90 py-2.5 pr-3 pl-9 text-sm text-slate-100 placeholder-slate-500 focus:outline-none ${
+                  className={`w-full rounded-md border bg-white py-2 pr-3 pl-9 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:outline-none ${
                     fieldErrors.password
-                      ? 'border-rose-500/60 focus:border-rose-400'
-                      : 'border-slate-800 focus:border-cyan-500/60'
+                      ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
+                      : 'border-zinc-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15'
                   }`}
                 />
               </div>
               {fieldErrors.password ? (
-                <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.password}</p>
+                <p className="mt-1.5 text-xs text-rose-600">{fieldErrors.password}</p>
               ) : null}
             </div>
 
             <div>
-              <label htmlFor="role" className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label htmlFor="role" className="mb-1.5 block text-xs font-medium text-zinc-700">
                 Operator Role
               </label>
               <div className="relative">
                 <Shield
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400"
                   aria-hidden="true"
                 />
                 <select
@@ -210,7 +200,7 @@ export function RegisterPage() {
                   name="role"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full rounded-lg border border-slate-800 bg-slate-950/90 py-2.5 pr-3 pl-9 text-sm text-slate-100 focus:border-cyan-500/60 focus:outline-none"
+                  className="w-full rounded-md border border-zinc-300 bg-white py-2 pr-3 pl-9 text-sm text-zinc-900 transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none"
                 >
                   <option value="engineer">On-Call Engineer</option>
                   <option value="lead">Incident Commander / Lead</option>
@@ -221,16 +211,16 @@ export function RegisterPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span>{submitting ? 'Creating account...' : 'Create Account'}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </form>
 
-          <p className="mt-5 text-center text-xs text-slate-400">
+          <p className="mt-5 text-center text-xs text-zinc-600">
             Already registered?{' '}
-            <Link to="/login" className="font-medium text-cyan-400 hover:text-cyan-300">
+            <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-700">
               Back to sign in
             </Link>
           </p>

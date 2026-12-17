@@ -16,38 +16,38 @@ const EVENT_META = {
   created: {
     label: 'Opened',
     Icon: AlertCircle,
-    iconClass: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300',
-    badgeClass: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-300',
+    iconClass: 'border-zinc-200 bg-zinc-100 text-zinc-700',
+    badgeClass: 'border-zinc-200 bg-zinc-100 text-zinc-700',
   },
   status_changed: {
     label: 'Status',
     Icon: ArrowRightLeft,
-    iconClass: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
-    badgeClass: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+    iconClass: 'border-amber-200 bg-amber-50 text-amber-800',
+    badgeClass: 'border-amber-200 bg-amber-50 text-amber-800',
   },
   severity_changed: {
     label: 'Severity',
     Icon: AlertTriangle,
-    iconClass: 'border-orange-500/40 bg-orange-500/15 text-orange-300',
-    badgeClass: 'border-orange-500/30 bg-orange-500/10 text-orange-300',
+    iconClass: 'border-amber-200 bg-amber-50 text-amber-800',
+    badgeClass: 'border-amber-200 bg-amber-50 text-amber-800',
   },
   note_added: {
     label: 'Triage Note',
     Icon: MessageSquare,
-    iconClass: 'border-sky-500/40 bg-sky-500/15 text-sky-300',
-    badgeClass: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
+    iconClass: 'border-indigo-200 bg-indigo-50 text-indigo-700',
+    badgeClass: 'border-indigo-200 bg-indigo-50 text-indigo-700',
   },
   runbook_linked: {
     label: 'Runbook',
     Icon: BookOpen,
-    iconClass: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
-    badgeClass: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+    iconClass: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+    badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-700',
   },
   assigned: {
     label: 'Assignment',
     Icon: UserCheck,
-    iconClass: 'border-indigo-500/40 bg-indigo-500/15 text-indigo-300',
-    badgeClass: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300',
+    iconClass: 'border-zinc-200 bg-zinc-100 text-zinc-700',
+    badgeClass: 'border-zinc-200 bg-zinc-100 text-zinc-700',
   },
 };
 
@@ -102,23 +102,23 @@ export function TimelineFeed({ events = [], onAddNote }) {
   };
 
   return (
-    <section className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5">
-      <div className="flex items-center justify-between border-b border-slate-800/80 pb-3.5">
+    <section className="rounded-lg border border-zinc-200 bg-white p-5">
+      <div className="flex items-center justify-between border-b border-zinc-200 pb-3.5">
         <div className="flex items-center gap-2">
-          <Clock className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-          <h2 className="text-sm font-semibold text-white">Incident Timeline</h2>
+          <Clock className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+          <h2 className="text-sm font-semibold tracking-tight text-zinc-900">Incident Timeline</h2>
         </div>
-        <span className="font-mono text-xs text-slate-400">
+        <span className="font-mono text-xs text-zinc-500">
           {orderedEvents.length} {orderedEvents.length === 1 ? 'event' : 'events'}
         </span>
       </div>
 
       {orderedEvents.length === 0 ? (
-        <p className="py-6 text-center text-xs text-slate-400">
+        <p className="py-6 text-center text-xs text-zinc-500">
           No timeline activity recorded yet.
         </p>
       ) : (
-        <ol className="relative mt-5 space-y-5 before:absolute before:top-2 before:bottom-2 before:left-4 before:w-px before:bg-slate-800">
+        <ol className="relative mt-5 space-y-4 before:absolute before:top-2 before:bottom-2 before:left-4 before:w-px before:bg-zinc-200">
           {orderedEvents.map((ev, index) => {
             const meta = EVENT_META[ev.eventType] || EVENT_META.note_added;
             const Icon = meta.Icon;
@@ -133,13 +133,13 @@ export function TimelineFeed({ events = [], onAddNote }) {
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
 
-                <div className="min-w-0 flex-1 rounded-xl border border-slate-800/80 bg-slate-950/60 px-4 py-3">
+                <div className="min-w-0 flex-1 rounded-lg border border-zinc-200 bg-zinc-50/70 px-4 py-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-800 font-mono text-[10px] font-semibold text-slate-200">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full border border-zinc-200 bg-white font-mono text-[10px] font-semibold text-zinc-700">
                         {getInitials(ev.actor?.name)}
                       </span>
-                      <span className="text-xs font-medium text-slate-200">{actorName}</span>
+                      <span className="text-xs font-medium text-zinc-900">{actorName}</span>
                       <span
                         className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium ${meta.badgeClass}`}
                       >
@@ -150,13 +150,13 @@ export function TimelineFeed({ events = [], onAddNote }) {
                     <time
                       dateTime={ev.createdAt}
                       title={formatDateTime(ev.createdAt)}
-                      className="font-mono text-[11px] text-slate-400"
+                      className="font-mono text-[11px] text-zinc-500"
                     >
                       {formatRelativeTime(ev.createdAt)} · {formatDateTime(ev.createdAt)}
                     </time>
                   </div>
 
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-zinc-700">
                     {ev.message}
                   </p>
                 </div>
@@ -167,8 +167,8 @@ export function TimelineFeed({ events = [], onAddNote }) {
       )}
 
       {onAddNote ? (
-        <form onSubmit={handleSubmit} className="mt-6 border-t border-slate-800/80 pt-4">
-          <label htmlFor="triage-note-input" className="mb-2 block text-xs font-semibold text-slate-300">
+        <form onSubmit={handleSubmit} className="mt-6 border-t border-zinc-200 pt-4">
+          <label htmlFor="triage-note-input" className="mb-2 block text-xs font-semibold text-zinc-700">
             Add Triage Note
           </label>
           <textarea
@@ -187,21 +187,21 @@ export function TimelineFeed({ events = [], onAddNote }) {
             }}
             placeholder="Share diagnostics, mitigation progress, or handoff context..."
             aria-invalid={Boolean(noteError)}
-            className={`w-full rounded-lg border bg-slate-950/90 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:outline-none ${
+            className={`w-full rounded-md border bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:outline-none focus:ring-2 ${
               noteError
-                ? 'border-rose-500/60 focus:border-rose-400'
-                : 'border-slate-800 focus:border-cyan-500/60'
+                ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/15'
+                : 'border-zinc-300 focus:border-indigo-500 focus:ring-indigo-500/15'
             }`}
           />
 
-          {noteError ? <p className="mt-1.5 text-xs text-rose-400">{noteError}</p> : null}
+          {noteError ? <p className="mt-1.5 text-xs text-rose-600">{noteError}</p> : null}
 
           <div className="mt-2.5 flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] text-slate-500">Ctrl+Enter to post</span>
+            <span className="font-mono text-[11px] text-zinc-500">Ctrl+Enter to post</span>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

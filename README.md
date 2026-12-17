@@ -72,13 +72,14 @@ Frigga_Assignment/
 ├── README.md
 ├── docs/
 │   └── screenshots/                       # Verified UI screenshots referenced below
+│       ├── login.png
 │       ├── dashboard.png
 │       ├── incidents-queue.png
 │       ├── incident-detail.png
 │       ├── runbooks-library.png
 │       └── runbook-detail.png
 ├── client/
-│   ├── index.html                         # Dark theme shell + inline SVG pulse/shield favicon
+│   ├── index.html                         # Light neutral studio shell + inline SVG pulse favicon
 │   ├── package.json
 │   ├── vite.config.js                     # Dev proxy (/api -> http://localhost:5000) & Vitest jsdom config
 │   └── src/
@@ -247,6 +248,11 @@ npm run dev:client
 ---
 
 ## Screenshots
+
+### Sign-In & Evaluation Access (`/login`)
+Clean light-studio login with email/password validation and one-click Demo Engineer Login.
+
+![OpsPulse Login Screen](docs/screenshots/login.png)
 
 ### Operations Command Center (`/dashboard`)
 Live KPI cards, severity distribution, lifecycle pipeline counts, and top affected services.

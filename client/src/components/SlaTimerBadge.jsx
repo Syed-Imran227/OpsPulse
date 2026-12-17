@@ -5,27 +5,27 @@ import { SLA_STATES, evaluateSla, formatSlaBadgeText } from '../utils/sla';
 
 const SLA_STYLE_MAP = {
   [SLA_STATES.ON_TRACK]: {
-    badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     Icon: Clock,
     label: 'On Track',
   },
   [SLA_STATES.AT_RISK]: {
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
     Icon: AlertTriangle,
     label: 'At Risk',
   },
   [SLA_STATES.BREACHED]: {
-    badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/45',
+    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
     Icon: AlertOctagon,
     label: 'SLA Breached',
   },
   [SLA_STATES.MET]: {
-    badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     Icon: CheckCircle2,
     label: 'SLA Met',
   },
   [SLA_STATES.BREACHED_RESOLVED]: {
-    badgeClass: 'bg-rose-950/70 text-rose-300 border-rose-500/30',
+    badgeClass: 'bg-zinc-100 text-rose-700 border-zinc-300',
     Icon: XCircle,
     label: 'Resolved Late',
   },

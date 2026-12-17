@@ -155,15 +155,15 @@ export function IncidentsPage() {
   const currentPage = Math.min(pagination.page || query.page, totalPages);
 
   const controlClass =
-    'w-full rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/60 focus:outline-none';
+    'w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15';
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">Incident Queue</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">Incident Queue</h1>
+          <p className="mt-1 text-sm text-zinc-600">
             Search, filter, declare incidents, and track live SLA countdown posture.
           </p>
         </div>
@@ -173,7 +173,7 @@ export function IncidentsPage() {
             type="button"
             onClick={() => loadIncidents({ isRefresh: true })}
             disabled={loading || refreshing}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
             <span>{refreshing ? 'Refreshing...' : 'Refresh'}</span>
@@ -182,7 +182,7 @@ export function IncidentsPage() {
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-cyan-400"
+            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-indigo-700"
           >
             <PlusCircle className="h-4 w-4" aria-hidden="true" />
             <span>Declare Incident</span>
@@ -193,7 +193,7 @@ export function IncidentsPage() {
       {/* Filter Toolbar */}
       <section
         aria-label="Incident filters"
-        className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-4"
+        className="rounded-lg border border-zinc-200 bg-white p-4"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
           <div className="relative lg:col-span-3">
@@ -201,7 +201,7 @@ export function IncidentsPage() {
               Search incidents
             </label>
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"
+              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"
               aria-hidden="true"
             />
             <input
@@ -302,15 +302,15 @@ export function IncidentsPage() {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-3">
-          <p className="font-mono text-[11px] text-slate-400">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200 pt-3">
+          <p className="font-mono text-[11px] text-zinc-500">
             {loading ? 'Loading queue...' : `${pagination.total} matching incidents`}
           </p>
           <button
             type="button"
             onClick={clearFilters}
             disabled={!hasActiveFilters}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-800 bg-slate-950/70 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-45"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             <span>Clear Filters</span>
@@ -322,19 +322,19 @@ export function IncidentsPage() {
       {error ? (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-rose-400" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-rose-600" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-rose-100">Unable to load incidents</p>
-              <p className="mt-0.5 text-xs text-rose-200/90">{error}</p>
+              <p className="font-semibold text-rose-900">Unable to load incidents</p>
+              <p className="mt-0.5 text-xs text-rose-700">{error}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => loadIncidents({ isRefresh: true })}
-            className="shrink-0 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-500/30"
+            className="shrink-0 rounded-md border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100/60"
           >
             Retry
           </button>
@@ -342,11 +342,11 @@ export function IncidentsPage() {
       ) : null}
 
       {/* Incident Queue Table */}
-      <section className="overflow-hidden rounded-xl border border-slate-800/90 bg-slate-900/85">
+      <section className="overflow-hidden rounded-lg border border-zinc-200 bg-white">
         {loading ? (
           <div className="space-y-3 p-5">
             {[1, 2, 3, 4, 5].map((row) => (
-              <div key={row} className="h-12 animate-pulse rounded-lg bg-slate-800/60" />
+              <div key={row} className="h-12 animate-pulse rounded-md bg-zinc-100" />
             ))}
           </div>
         ) : incidents.length === 0 ? (
@@ -364,7 +364,7 @@ export function IncidentsPage() {
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Clear Filters</span>
@@ -373,7 +373,7 @@ export function IncidentsPage() {
                   <button
                     type="button"
                     onClick={() => setCreateOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-indigo-700"
                   >
                     <PlusCircle className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Declare Incident</span>
@@ -387,72 +387,72 @@ export function IncidentsPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-800/80 bg-slate-950/60 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                    <th className="px-5 py-3 font-medium">Incident</th>
-                    <th className="px-4 py-3 font-medium">Service</th>
-                    <th className="px-4 py-3 font-medium">Severity</th>
-                    <th className="px-4 py-3 font-medium">Status</th>
-                    <th className="px-4 py-3 font-medium">SLA Target</th>
-                    <th className="px-4 py-3 font-medium">Assignee</th>
-                    <th className="px-5 py-3 text-right font-medium">Updated</th>
+                  <tr className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                    <th className="min-w-[270px] py-3 pl-4 pr-3 font-medium">Incident</th>
+                    <th className="px-3 py-3 font-medium">Service</th>
+                    <th className="px-3 py-3 font-medium">Severity</th>
+                    <th className="px-3 py-3 font-medium">Status</th>
+                    <th className="px-3 py-3 font-medium">SLA Target</th>
+                    <th className="px-3 py-3 font-medium">Assignee</th>
+                    <th className="py-3 pl-3 pr-4 text-right font-medium">Updated</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70">
+                <tbody className="divide-y divide-zinc-100">
                   {incidents.map((inc) => {
                     const id = inc._id || inc.id;
                     return (
                       <tr
                         key={id || inc.incidentKey}
                         onClick={() => id && navigate(`/incidents/${id}`)}
-                        className="cursor-pointer transition-colors hover:bg-slate-800/40"
+                        className="cursor-pointer transition-colors hover:bg-zinc-50/80"
                       >
-                        <td className="px-5 py-3.5">
+                        <td className="min-w-[270px] py-3.5 pl-4 pr-3">
                           <Link
                             to={`/incidents/${id}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="flex items-center gap-2.5 group"
+                            className="group flex min-w-0 items-center gap-2.5"
                           >
-                            <span className="shrink-0 rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-300 group-hover:border-cyan-500/50">
+                            <span className="shrink-0 whitespace-nowrap rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-zinc-800 group-hover:border-zinc-300">
                               {inc.incidentKey || 'INC'}
                             </span>
-                            <span className="line-clamp-1 font-medium text-slate-100 group-hover:text-cyan-200">
+                            <span className="line-clamp-1 font-medium text-zinc-900 group-hover:text-indigo-600">
                               {inc.title}
                             </span>
                           </Link>
                         </td>
 
-                        <td className="px-4 py-3.5 whitespace-nowrap">
+                        <td className="px-3 py-3.5 whitespace-nowrap">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs text-slate-200">{inc.service}</span>
+                            <span className="font-mono text-xs text-zinc-700">{inc.service}</span>
                             {inc.environment ? (
-                              <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] uppercase text-slate-400">
+                              <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] uppercase text-zinc-600">
                                 {inc.environment}
                               </span>
                             ) : null}
                           </div>
                         </td>
 
-                        <td className="px-4 py-3.5 whitespace-nowrap">
+                        <td className="px-3 py-3.5 whitespace-nowrap">
                           <SeverityBadge severity={inc.severity} />
                         </td>
 
-                        <td className="px-4 py-3.5 whitespace-nowrap">
+                        <td className="px-3 py-3.5 whitespace-nowrap">
                           <StatusBadge status={inc.status} />
                         </td>
 
-                        <td className="px-4 py-3.5 whitespace-nowrap">
+                        <td className="px-3 py-3.5 whitespace-nowrap">
                           <SlaTimerBadge incident={inc} live />
                         </td>
 
-                        <td className="px-4 py-3.5 whitespace-nowrap text-xs text-slate-300">
+                        <td className="px-3 py-3.5 whitespace-nowrap text-xs text-zinc-700">
                           {inc.assignee?.name ? (
                             <span>{inc.assignee.name}</span>
                           ) : (
-                            <span className="text-slate-500">Unassigned</span>
+                            <span className="text-zinc-400">Unassigned</span>
                           )}
                         </td>
 
-                        <td className="px-5 py-3.5 text-right font-mono text-xs whitespace-nowrap text-slate-400">
+                        <td className="py-3.5 pl-3 pr-4 text-right font-mono text-xs whitespace-nowrap text-zinc-500">
                           {formatRelativeTime(inc.updatedAt || inc.createdAt)}
                         </td>
                       </tr>
@@ -463,8 +463,8 @@ export function IncidentsPage() {
             </div>
 
             {/* Pagination Bar */}
-            <div className="flex flex-col gap-3 border-t border-slate-800/80 bg-slate-950/40 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-mono text-xs text-slate-400">
+            <div className="flex flex-col gap-3 border-t border-zinc-200 bg-zinc-50/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-mono text-xs text-zinc-500">
                 Page {currentPage} of {totalPages} · {pagination.total} total
               </p>
 
@@ -473,7 +473,7 @@ export function IncidentsPage() {
                   type="button"
                   disabled={currentPage <= 1 || loading}
                   onClick={() => setQuery((prev) => ({ ...prev, page: Math.max(1, prev.page - 1) }))}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Previous</span>
@@ -484,7 +484,7 @@ export function IncidentsPage() {
                   onClick={() =>
                     setQuery((prev) => ({ ...prev, page: Math.min(totalPages, prev.page + 1) }))
                   }
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

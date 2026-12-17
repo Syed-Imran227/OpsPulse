@@ -37,7 +37,7 @@ function renderInlineMarkdown(text) {
       return (
         <code
           key={idx}
-          className="rounded border border-slate-800 bg-slate-950 px-1.5 py-0.5 font-mono text-[12px] text-cyan-200"
+          className="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[12px] text-zinc-800"
         >
           {part.slice(1, -1)}
         </code>
@@ -45,7 +45,7 @@ function renderInlineMarkdown(text) {
     }
     if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
       return (
-        <strong key={idx} className="font-semibold text-white">
+        <strong key={idx} className="font-semibold text-zinc-900">
           {part.slice(2, -2)}
         </strong>
       );
@@ -141,17 +141,17 @@ function SafeMarkdownGuide({ content }) {
   const blocks = useMemo(() => parseMarkdownBlocks(content), [content]);
 
   if (blocks.length === 0) {
-    return <p className="text-xs text-slate-400">No playbook documentation provided.</p>;
+    return <p className="text-xs text-zinc-500">No playbook documentation provided.</p>;
   }
 
   return (
-    <div className="space-y-4 text-sm leading-relaxed text-slate-300">
+    <div className="space-y-4 text-sm leading-relaxed text-zinc-700">
       {blocks.map((block, idx) => {
         if (block.type === 'h1') {
           return (
             <h2
               key={idx}
-              className="border-b border-slate-800/80 pb-2 text-base font-bold tracking-tight text-white"
+              className="border-b border-zinc-200 pb-2 text-base font-semibold tracking-tight text-zinc-900"
             >
               {renderInlineMarkdown(block.text)}
             </h2>
@@ -161,7 +161,7 @@ function SafeMarkdownGuide({ content }) {
           return (
             <h3
               key={idx}
-              className="pt-1 text-sm font-semibold tracking-tight text-white"
+              className="pt-1 text-sm font-semibold tracking-tight text-zinc-900"
             >
               {renderInlineMarkdown(block.text)}
             </h3>
@@ -169,14 +169,14 @@ function SafeMarkdownGuide({ content }) {
         }
         if (block.type === 'h3') {
           return (
-            <h4 key={idx} className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+            <h4 key={idx} className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
               {renderInlineMarkdown(block.text)}
             </h4>
           );
         }
         if (block.type === 'ul') {
           return (
-            <ul key={idx} className="list-disc space-y-1.5 pl-5 text-slate-300 marker:text-cyan-400">
+            <ul key={idx} className="list-disc space-y-1.5 pl-5 text-zinc-700 marker:text-indigo-500">
               {block.items.map((item, itemIdx) => (
                 <li key={itemIdx}>{renderInlineMarkdown(item)}</li>
               ))}
@@ -187,21 +187,21 @@ function SafeMarkdownGuide({ content }) {
           return (
             <div
               key={idx}
-              className="overflow-hidden rounded-lg border border-slate-800 bg-slate-950"
+              className="overflow-hidden rounded-md border border-zinc-800 bg-zinc-900"
             >
               {block.lang ? (
-                <div className="border-b border-slate-800/80 bg-slate-900/70 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                <div className="border-b border-zinc-800 bg-zinc-950/60 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
                   {block.lang}
                 </div>
               ) : null}
-              <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-cyan-200">
+              <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-zinc-100">
                 <code>{block.content}</code>
               </pre>
             </div>
           );
         }
         return (
-          <p key={idx} className="text-sm leading-relaxed text-slate-300">
+          <p key={idx} className="text-sm leading-relaxed text-zinc-700">
             {renderInlineMarkdown(block.text)}
           </p>
         );
@@ -339,11 +339,11 @@ export function RunbookDetailPage() {
   if (loading) {
     return (
       <div className="space-y-6" aria-label="Loading runbook">
-        <div className="h-4 w-40 animate-pulse rounded bg-slate-800" />
-        <div className="h-44 animate-pulse rounded-xl border border-slate-800 bg-slate-900/70" />
+        <div className="h-4 w-40 animate-pulse rounded bg-zinc-200" />
+        <div className="h-44 animate-pulse rounded-lg border border-zinc-200 bg-white" />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="h-72 animate-pulse rounded-xl border border-slate-800 bg-slate-900/70 lg:col-span-7" />
-          <div className="h-72 animate-pulse rounded-xl border border-slate-800 bg-slate-900/70 lg:col-span-5" />
+          <div className="h-72 animate-pulse rounded-lg border border-zinc-200 bg-white lg:col-span-7" />
+          <div className="h-72 animate-pulse rounded-lg border border-zinc-200 bg-white lg:col-span-5" />
         </div>
       </div>
     );
@@ -354,7 +354,7 @@ export function RunbookDetailPage() {
       <div className="space-y-6">
         <Link
           to="/runbooks"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-400 hover:text-cyan-300"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Runbook Library</span>
@@ -362,13 +362,13 @@ export function RunbookDetailPage() {
 
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-5 text-sm text-rose-200 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-lg border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-rose-100">Unable to load runbook</p>
-              <p className="mt-1 text-xs text-rose-200/90">
+              <p className="font-semibold text-rose-800">Unable to load runbook</p>
+              <p className="mt-1 text-xs text-rose-700">
                 {error || 'The requested runbook could not be found.'}
               </p>
             </div>
@@ -378,7 +378,7 @@ export function RunbookDetailPage() {
             <button
               type="button"
               onClick={() => fetchRunbookDetail()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-500/30"
+              className="inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Retry</span>
@@ -394,53 +394,53 @@ export function RunbookDetailPage() {
   return (
     <div className="space-y-6">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
         <Link
           to="/runbooks"
-          className="inline-flex items-center gap-1.5 font-medium text-cyan-400 transition-colors hover:text-cyan-300"
+          className="inline-flex items-center gap-1.5 font-medium text-indigo-600 transition-colors hover:text-indigo-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Runbook Library</span>
         </Link>
-        <ChevronRight className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" />
-        <span className="truncate font-medium text-slate-200">{runbook.title}</span>
+        <ChevronRight className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+        <span className="truncate font-medium text-zinc-900">{runbook.title}</span>
       </nav>
 
       {/* Delete error banner */}
       {deleteError ? (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
+          className="flex items-center gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700"
         >
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
           <span>{deleteError}</span>
         </div>
       ) : null}
 
       {/* Runbook Header Card */}
-      <section className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-6 shadow-sm">
+      <section className="rounded-lg border border-zinc-200 bg-white p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 flex-1 space-y-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <SeverityBadge severity={runbook.severityScope} size="md" showTitle />
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-950 px-2.5 py-1 font-mono text-xs font-medium text-cyan-300">
-                <Server className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-700">
+                <Server className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
                 <span>{runbook.service}</span>
               </span>
             </div>
 
-            <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">
               {runbook.title}
             </h1>
 
-            <p className="max-w-3xl text-sm leading-relaxed text-slate-300">{runbook.summary}</p>
+            <p className="max-w-3xl text-sm leading-relaxed text-zinc-600">{runbook.summary}</p>
 
             {tags.length > 0 ? (
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded border border-slate-800 bg-slate-950/90 px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                    className="rounded border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-600"
                   >
                     #{tag}
                   </span>
@@ -448,12 +448,12 @@ export function RunbookDetailPage() {
               </div>
             ) : null}
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-zinc-500">
               <span className="inline-flex items-center gap-1.5">
-                <User className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                <User className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
                 <span>
                   Author:{' '}
-                  <strong className="font-medium text-slate-200">
+                  <strong className="font-medium text-zinc-800">
                     {runbook.createdBy?.name || 'System'}
                   </strong>
                 </span>
@@ -462,7 +462,7 @@ export function RunbookDetailPage() {
                 className="inline-flex items-center gap-1.5 font-mono"
                 title={formatDateTime(runbook.updatedAt || runbook.createdAt)}
               >
-                <Clock className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                <Clock className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
                 <span>
                   Updated {formatRelativeTime(runbook.updatedAt || runbook.createdAt)} (
                   {formatDateTime(runbook.updatedAt || runbook.createdAt)})
@@ -475,9 +475,9 @@ export function RunbookDetailPage() {
             <button
               type="button"
               onClick={() => setEditOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-100 transition-colors hover:bg-slate-700"
+              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50"
             >
-              <Pencil className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+              <Pencil className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
               <span>Edit Runbook</span>
             </button>
 
@@ -487,7 +487,7 @@ export function RunbookDetailPage() {
                 setDeleteError(null);
                 setDeleteOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-300 transition-colors hover:bg-rose-500/20"
+              className="inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Delete Runbook</span>
@@ -499,33 +499,37 @@ export function RunbookDetailPage() {
       {/* Main Content Split: Remediation Checklist & Playbook Guide */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Remediation Checklist (Interactive Local Session Progress) */}
-        <section className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5 lg:col-span-7">
-          <div className="flex flex-col gap-3 border-b border-slate-800/80 pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="rounded-lg border border-zinc-200 bg-white p-5 lg:col-span-7">
+          <div className="flex flex-col gap-3 border-b border-zinc-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <ListChecks className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                <h2 className="flex items-center gap-2 text-sm font-semibold tracking-tight text-zinc-900">
+                  <ListChecks className="h-4 w-4 text-indigo-600" aria-hidden="true" />
                   <span>Remediation Checklist</span>
                 </h2>
-                <span className="rounded border border-slate-700/80 bg-slate-950 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-400">
+                <span className="rounded border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-600">
                   Local session progress
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-zinc-600">
                 Check off completed steps during your active triage session (stored locally in this browser tab).
               </p>
             </div>
 
             {orderedChecklist.length > 0 ? (
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs font-semibold text-cyan-300">
+                <span
+                  className={`font-mono text-xs font-semibold ${
+                    progressPct === 100 ? 'text-emerald-700' : 'text-indigo-600'
+                  }`}
+                >
                   {checkedCount} / {orderedChecklist.length} steps checked
                 </span>
                 {checkedCount > 0 ? (
                   <button
                     type="button"
                     onClick={() => setCheckedSteps({})}
-                    className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-950 px-2 py-1 text-[11px] text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50"
                   >
                     <RotateCcw className="h-3 w-3" aria-hidden="true" />
                     <span>Reset</span>
@@ -536,10 +540,10 @@ export function RunbookDetailPage() {
           </div>
 
           {orderedChecklist.length > 0 ? (
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-950">
+            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200">
               <div
                 className={`h-full rounded-full transition-all duration-300 ${
-                  progressPct === 100 ? 'bg-emerald-400' : 'bg-cyan-400'
+                  progressPct === 100 ? 'bg-emerald-600' : 'bg-indigo-600'
                 }`}
                 style={{ width: `${progressPct}%` }}
               />
@@ -565,10 +569,10 @@ export function RunbookDetailPage() {
                 return (
                   <li
                     key={stepKey}
-                    className={`rounded-xl border p-4 transition-colors ${
+                    className={`rounded-lg border p-4 transition-colors ${
                       isChecked
-                        ? 'border-emerald-500/35 bg-emerald-500/5'
-                        : 'border-slate-800 bg-slate-950/60'
+                        ? 'border-emerald-200 bg-emerald-50/50'
+                        : 'border-zinc-200 bg-zinc-50/70'
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -577,7 +581,7 @@ export function RunbookDetailPage() {
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => handleToggleStep(stepKey)}
-                        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-700 bg-slate-900 accent-cyan-500"
+                        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-zinc-300 bg-white accent-indigo-600"
                       />
 
                       <div className="min-w-0 flex-1 space-y-2.5">
@@ -585,12 +589,18 @@ export function RunbookDetailPage() {
                           htmlFor={`checklist-step-${stepKey}`}
                           className="flex cursor-pointer flex-wrap items-center gap-2 text-sm font-medium"
                         >
-                          <span className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-300">
+                          <span
+                            className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
+                              isChecked
+                                ? 'border-emerald-200 bg-emerald-100/70 text-emerald-700'
+                                : 'border-zinc-200 bg-white text-zinc-700'
+                            }`}
+                          >
                             #{step.stepOrder ?? index + 1}
                           </span>
                           <span
                             className={
-                              isChecked ? 'text-slate-400 line-through' : 'text-slate-100'
+                              isChecked ? 'text-zinc-500 line-through' : 'text-zinc-900'
                             }
                           >
                             {step.title}
@@ -598,10 +608,10 @@ export function RunbookDetailPage() {
                         </label>
 
                         {step.command ? (
-                          <div className="flex items-start justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950 p-3">
-                            <pre className="min-w-0 flex-1 overflow-x-auto font-mono text-xs leading-relaxed text-cyan-200">
-                              <code>{step.command}</code>
-                            </pre>
+                          <div className="flex items-center justify-between gap-3 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2">
+                            <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs leading-relaxed text-zinc-100">
+                              {step.command}
+                            </code>
 
                             <button
                               type="button"
@@ -609,8 +619,8 @@ export function RunbookDetailPage() {
                               aria-label={`Copy command for step ${step.stepOrder ?? index + 1}`}
                               className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                                 isCopied
-                                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                                  : 'border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700 hover:text-white'
+                                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                                  : 'border-zinc-700 bg-zinc-800 text-zinc-200 hover:border-zinc-600 hover:bg-zinc-700 hover:text-white'
                               }`}
                             >
                               {isCopied ? (
@@ -637,13 +647,13 @@ export function RunbookDetailPage() {
         </section>
 
         {/* Playbook Guide (Safe Markdown Renderer) */}
-        <section className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5 lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <BookOpen className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+        <section className="rounded-lg border border-zinc-200 bg-white p-5 lg:col-span-5">
+          <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
+            <h2 className="flex items-center gap-2 text-sm font-semibold tracking-tight text-zinc-900">
+              <BookOpen className="h-4 w-4 text-indigo-600" aria-hidden="true" />
               <span>Playbook Guide</span>
             </h2>
-            <span className="font-mono text-[11px] text-slate-500">Markdown</span>
+            <span className="font-mono text-[11px] text-zinc-500">Markdown</span>
           </div>
 
           <div className="mt-4">
@@ -653,13 +663,13 @@ export function RunbookDetailPage() {
       </div>
 
       {/* Linked Incidents */}
-      <section className="rounded-xl border border-slate-800/90 bg-slate-900/85">
-        <div className="flex flex-col gap-2 border-b border-slate-800/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="rounded-lg border border-zinc-200 bg-white">
+        <div className="flex flex-col gap-2 border-b border-zinc-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-white">
+            <h2 className="text-sm font-semibold tracking-tight text-zinc-900">
               Linked Incidents ({linkedIncidents.length})
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-zinc-600">
               Active and historical incidents referencing this operational runbook.
             </p>
           </div>
@@ -678,7 +688,7 @@ export function RunbookDetailPage() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-800/80 bg-slate-950/60 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-zinc-200 bg-zinc-50 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
                   <th className="px-5 py-3 font-medium">Incident</th>
                   <th className="px-4 py-3 font-medium">Severity</th>
                   <th className="px-4 py-3 font-medium">Status</th>
@@ -686,24 +696,24 @@ export function RunbookDetailPage() {
                   <th className="px-5 py-3 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-zinc-100">
                 {linkedIncidents.map((inc) => {
                   const incId = inc._id || inc.id;
                   return (
                     <tr
                       key={incId || inc.incidentKey}
                       onClick={() => incId && navigate(`/incidents/${incId}`)}
-                      className="cursor-pointer transition-colors hover:bg-slate-800/40"
+                      className="cursor-pointer transition-colors hover:bg-zinc-50"
                     >
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2.5">
-                          <span className="rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-300">
+                          <span className="shrink-0 whitespace-nowrap rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-zinc-800">
                             {inc.incidentKey || 'INC'}
                           </span>
                           <Link
                             to={`/incidents/${incId}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="line-clamp-1 font-medium text-slate-100 hover:text-cyan-300"
+                            className="line-clamp-1 font-medium text-zinc-900 hover:text-indigo-600"
                           >
                             {inc.title}
                           </Link>
@@ -722,7 +732,7 @@ export function RunbookDetailPage() {
                         <Link
                           to={`/incidents/${incId}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
                         >
                           <span>Inspect</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

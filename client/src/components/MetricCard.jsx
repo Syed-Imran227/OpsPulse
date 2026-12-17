@@ -1,23 +1,21 @@
 const TONE_MAP = {
   default: {
-    iconWrap: 'bg-slate-800/80 text-slate-300 border-slate-700/70',
-    accent: 'text-slate-100',
+    iconWrap: 'bg-zinc-100 text-zinc-600 border-zinc-200',
   },
   cyan: {
-    iconWrap: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
-    accent: 'text-cyan-300',
+    iconWrap: 'bg-indigo-50 text-indigo-600 border-indigo-200',
+  },
+  indigo: {
+    iconWrap: 'bg-indigo-50 text-indigo-600 border-indigo-200',
   },
   emerald: {
-    iconWrap: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
-    accent: 'text-emerald-300',
+    iconWrap: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   },
   amber: {
-    iconWrap: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
-    accent: 'text-amber-300',
+    iconWrap: 'bg-amber-50 text-amber-700 border-amber-200',
   },
   rose: {
-    iconWrap: 'bg-rose-500/10 text-rose-300 border-rose-500/30',
-    accent: 'text-rose-300',
+    iconWrap: 'bg-rose-50 text-rose-700 border-rose-200',
   },
 };
 
@@ -25,14 +23,14 @@ export function MetricCard({ label, value, subtext, icon: Icon, tone = 'default'
   const styles = TONE_MAP[tone] || TONE_MAP.default;
 
   return (
-    <div className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-4 shadow-sm transition-colors hover:border-slate-700/80">
+    <div className="rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">{label}</p>
+          <p className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">{label}</p>
           {loading ? (
-            <div className="mt-2.5 h-8 w-20 animate-pulse rounded-md bg-slate-800" />
+            <div className="mt-2.5 h-8 w-20 animate-pulse rounded-md bg-zinc-200/80" />
           ) : (
-            <p className={`mt-2 font-mono text-2xl font-semibold tracking-tight ${styles.accent}`}>
+            <p className="mt-2 text-2xl font-semibold tracking-tight text-zinc-900 tabular-nums">
               {value}
             </p>
           )}
@@ -44,9 +42,9 @@ export function MetricCard({ label, value, subtext, icon: Icon, tone = 'default'
         ) : null}
       </div>
       {loading ? (
-        <div className="mt-3 h-3.5 w-32 animate-pulse rounded bg-slate-800/70" />
+        <div className="mt-3 h-3.5 w-32 animate-pulse rounded bg-zinc-100" />
       ) : subtext ? (
-        <p className="mt-2.5 text-xs text-slate-400">{subtext}</p>
+        <p className="mt-2.5 text-xs text-zinc-500">{subtext}</p>
       ) : null}
     </div>
   );

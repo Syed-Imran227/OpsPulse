@@ -124,10 +124,10 @@ export function DashboardPage() {
       {/* Header Row */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+          <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">
             Operations Command Center
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-zinc-600">
             Real-time incident queue, SLA countdown posture, and service reliability telemetry.
           </p>
         </div>
@@ -137,7 +137,7 @@ export function DashboardPage() {
             type="button"
             onClick={() => loadDashboard({ isRefresh: true })}
             disabled={loading || refreshing}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
             <span>{refreshing ? 'Refreshing...' : 'Refresh'}</span>
@@ -145,15 +145,15 @@ export function DashboardPage() {
 
           <Link
             to="/runbooks"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50"
           >
-            <BookOpen className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+            <BookOpen className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
             <span>Runbooks</span>
           </Link>
 
           <Link
             to="/incidents"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-cyan-400"
+            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-indigo-700"
           >
             <span>Incident Queue</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -165,19 +165,19 @@ export function DashboardPage() {
       {error ? (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-rose-400" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-rose-600" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-rose-100">Telemetry feed unavailable</p>
-              <p className="mt-0.5 text-xs text-rose-200/90">{error}</p>
+              <p className="font-semibold text-rose-900">Telemetry feed unavailable</p>
+              <p className="mt-0.5 text-xs text-rose-700">{error}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => loadDashboard({ isRefresh: true })}
-            className="shrink-0 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-500/30"
+            className="shrink-0 rounded-md border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100/60"
           >
             Retry Connection
           </button>
@@ -223,15 +223,15 @@ export function DashboardPage() {
       {/* Analytics Middle Row */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Severity Distribution */}
-        <div className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5 lg:col-span-7">
+        <div className="rounded-lg border border-zinc-200 bg-white p-5 lg:col-span-7">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-white">Severity Distribution</h2>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <h2 className="text-sm font-semibold text-zinc-900">Severity Distribution</h2>
+              <p className="mt-0.5 text-xs text-zinc-500">
                 Breakdown across SEV-1 critical through SEV-4 advisory
               </p>
             </div>
-            <span className="font-mono text-xs text-slate-400">
+            <span className="font-mono text-xs text-zinc-500">
               {loading ? '...' : `${totalAll} incidents`}
             </span>
           </div>
@@ -247,13 +247,13 @@ export function DashboardPage() {
                   <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
                       <SeverityBadge severity={sev} />
-                      <span className="text-slate-400">{meta.title}</span>
+                      <span className="text-zinc-600">{meta.title}</span>
                     </div>
-                    <span className="font-mono font-medium text-slate-200">
+                    <span className="font-mono font-medium text-zinc-800 tabular-nums">
                       {loading ? '—' : `${count} (${pct}%)`}
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-slate-950">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-100">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${meta.barClass}`}
                       style={{ width: loading ? '0%' : `${pct}%` }}
@@ -268,16 +268,16 @@ export function DashboardPage() {
         {/* Workflow Status & Top Services */}
         <div className="flex flex-col gap-4 lg:col-span-5">
           {/* Status Breakdown */}
-          <div className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5">
-            <h2 className="text-sm font-semibold text-white">Lifecycle Pipeline</h2>
+          <div className="rounded-lg border border-zinc-200 bg-white p-5">
+            <h2 className="text-sm font-semibold text-zinc-900">Lifecycle Pipeline</h2>
             <div className="mt-3.5 grid grid-cols-2 gap-2.5">
               {STATUSES.map((statusKey) => (
                   <div
                     key={statusKey}
-                    className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2.5"
+                    className="flex items-center justify-between rounded-md border border-zinc-200/80 bg-zinc-50/70 px-3 py-2.5"
                   >
                     <StatusBadge status={statusKey} />
-                    <span className="font-mono text-sm font-semibold text-slate-100">
+                    <span className="font-mono text-sm font-semibold text-zinc-900 tabular-nums">
                       {loading ? '—' : statusCounts[statusKey] ?? 0}
                     </span>
                   </div>
@@ -286,29 +286,29 @@ export function DashboardPage() {
           </div>
 
           {/* Top Affected Services */}
-          <div className="flex-1 rounded-xl border border-slate-800/90 bg-slate-900/85 p-5">
+          <div className="flex-1 rounded-lg border border-zinc-200 bg-white p-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-white">Top Affected Services</h2>
-              <Server className="h-4 w-4 text-slate-500" aria-hidden="true" />
+              <h2 className="text-sm font-semibold text-zinc-900">Top Affected Services</h2>
+              <Server className="h-4 w-4 text-zinc-400" aria-hidden="true" />
             </div>
 
             {loading ? (
               <div className="mt-4 space-y-2.5">
-                <div className="h-7 animate-pulse rounded bg-slate-800/70" />
-                <div className="h-7 animate-pulse rounded bg-slate-800/70" />
-                <div className="h-7 animate-pulse rounded bg-slate-800/70" />
+                <div className="h-7 animate-pulse rounded bg-zinc-100" />
+                <div className="h-7 animate-pulse rounded bg-zinc-100" />
+                <div className="h-7 animate-pulse rounded bg-zinc-100" />
               </div>
             ) : topServices.length === 0 ? (
-              <p className="mt-4 text-xs text-slate-400">No service incident telemetry recorded yet.</p>
+              <p className="mt-4 text-xs text-zinc-500">No service incident telemetry recorded yet.</p>
             ) : (
               <ul className="mt-3.5 space-y-2">
                 {topServices.map((item) => (
                   <li
                     key={item.service}
-                    className="flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/60 px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-md border border-zinc-200/80 bg-zinc-50/60 px-3 py-2 text-xs"
                   >
-                    <span className="font-mono font-medium text-slate-200">{item.service}</span>
-                    <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                    <span className="font-mono font-medium text-zinc-800">{item.service}</span>
+                    <span className="rounded border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-600">
                       {item.count} {item.count === 1 ? 'incident' : 'incidents'}
                     </span>
                   </li>
@@ -320,17 +320,17 @@ export function DashboardPage() {
       </section>
 
       {/* Active Incident Queue Table */}
-      <section className="rounded-xl border border-slate-800/90 bg-slate-900/85">
-        <div className="flex flex-col gap-2 border-b border-slate-800/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="rounded-lg border border-zinc-200 bg-white">
+        <div className="flex flex-col gap-2 border-b border-zinc-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-white">Recent Incident Queue</h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <h2 className="text-sm font-semibold text-zinc-900">Recent Incident Queue</h2>
+            <p className="mt-0.5 text-xs text-zinc-500">
               Latest 6 incidents prioritized with live SLA countdowns
             </p>
           </div>
           <Link
             to="/incidents"
-            className="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300"
+            className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
           >
             <span>Open full incident console</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -340,7 +340,7 @@ export function DashboardPage() {
         {loading ? (
           <div className="space-y-3 p-5">
             {[1, 2, 3].map((row) => (
-              <div key={row} className="h-12 animate-pulse rounded-lg bg-slate-800/60" />
+              <div key={row} className="h-12 animate-pulse rounded-lg bg-zinc-100" />
             ))}
           </div>
         ) : incidents.length === 0 ? (
@@ -356,7 +356,7 @@ export function DashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-800/80 bg-slate-950/60 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-zinc-200 bg-zinc-50 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
                   <th className="px-5 py-3 font-medium">Incident</th>
                   <th className="px-4 py-3 font-medium">Service</th>
                   <th className="px-4 py-3 font-medium">Severity</th>
@@ -365,30 +365,30 @@ export function DashboardPage() {
                   <th className="px-5 py-3 text-right font-medium">Updated</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-zinc-100">
                 {incidents.map((inc) => {
                   const id = inc._id || inc.id;
                   return (
                     <tr
                       key={id || inc.incidentKey}
                       onClick={() => id && navigate(`/incidents/${id}`)}
-                      className="cursor-pointer transition-colors hover:bg-slate-800/40"
+                      className="cursor-pointer transition-colors hover:bg-zinc-50/80"
                     >
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2.5">
-                          <span className="rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-300">
+                          <span className="shrink-0 whitespace-nowrap rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-zinc-800">
                             {inc.incidentKey || 'INC'}
                           </span>
-                          <span className="line-clamp-1 font-medium text-slate-100">
+                          <span className="line-clamp-1 font-medium text-zinc-900">
                             {inc.title}
                           </span>
                         </div>
                       </td>
                       <td className="px-4 py-3.5 whitespace-nowrap">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs text-slate-200">{inc.service}</span>
+                          <span className="font-mono text-xs text-zinc-700">{inc.service}</span>
                           {inc.environment ? (
-                            <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] uppercase text-slate-400">
+                            <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] uppercase text-zinc-600">
                               {inc.environment}
                             </span>
                           ) : null}
@@ -403,7 +403,7 @@ export function DashboardPage() {
                       <td className="px-4 py-3.5 whitespace-nowrap">
                         <SlaTimerBadge incident={inc} />
                       </td>
-                      <td className="px-5 py-3.5 text-right font-mono text-xs whitespace-nowrap text-slate-400">
+                      <td className="px-5 py-3.5 text-right font-mono text-xs whitespace-nowrap text-zinc-500">
                         {formatRelativeTime(inc.updatedAt || inc.createdAt)}
                       </td>
                     </tr>

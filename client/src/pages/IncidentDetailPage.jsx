@@ -51,23 +51,23 @@ function getTransitionConfig(currentStatus, nextStatus) {
     case 'investigating':
       return {
         label: currentStatus === 'open' ? 'Start Investigation' : 'Reopen Investigation',
-        className: 'border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25',
+        className: 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100/70',
       };
     case 'mitigated':
       return {
         label: 'Mark Mitigated',
-        className: 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25',
+        className: 'border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100/70',
       };
     case 'resolved':
       return {
         label: 'Resolve Incident',
-        className: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25',
+        className: 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100/70',
       };
     case 'open':
     default:
       return {
         label: 'Return to Open',
-        className: 'border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700',
+        className: 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50',
       };
   }
 }
@@ -207,11 +207,11 @@ export function IncidentDetailPage() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-5 w-36 animate-pulse rounded bg-slate-800/70" />
-        <div className="h-32 animate-pulse rounded-xl bg-slate-900/90" />
+        <div className="h-5 w-36 animate-pulse rounded bg-zinc-200" />
+        <div className="h-32 animate-pulse rounded-lg border border-zinc-200 bg-zinc-100" />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="h-80 animate-pulse rounded-xl bg-slate-900/90 lg:col-span-2" />
-          <div className="h-80 animate-pulse rounded-xl bg-slate-900/90" />
+          <div className="h-80 animate-pulse rounded-lg border border-zinc-200 bg-zinc-100 lg:col-span-2" />
+          <div className="h-80 animate-pulse rounded-lg border border-zinc-200 bg-zinc-100" />
         </div>
       </div>
     );
@@ -222,7 +222,7 @@ export function IncidentDetailPage() {
       <div className="space-y-4">
         <Link
           to="/incidents"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-400 hover:text-cyan-300"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 transition-colors hover:text-zinc-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Incident Queue</span>
@@ -236,7 +236,7 @@ export function IncidentDetailPage() {
             <button
               type="button"
               onClick={() => loadWorkspace()}
-              className="rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+              className="rounded-md bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-indigo-700"
             >
               Retry
             </button>
@@ -260,12 +260,15 @@ export function IncidentDetailPage() {
     ? [...linkedRunbook.checklist].sort((a, b) => (a.stepOrder ?? 0) - (b.stepOrder ?? 0))
     : [];
 
+  const selectControlClass =
+    'w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 disabled:bg-zinc-50 disabled:text-zinc-500 disabled:opacity-60';
+
   return (
     <div className="space-y-6">
       <div>
         <Link
           to="/incidents"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-400 hover:text-cyan-300"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 transition-colors hover:text-zinc-900"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Incident Queue</span>
@@ -275,19 +278,19 @@ export function IncidentDetailPage() {
       {actionError ? (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-xs text-rose-200"
+          className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
           <span>{actionError}</span>
         </div>
       ) : null}
 
       {/* Incident Header & Action Controls */}
-      <section className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5 sm:p-6">
+      <section className="rounded-lg border border-zinc-200 bg-white p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">
+              <span className="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-zinc-800">
                 {incident.incidentKey || id}
               </span>
               <SeverityBadge severity={incident.severity} size="md" />
@@ -295,33 +298,33 @@ export function IncidentDetailPage() {
               <SlaTimerBadge incident={incident} live />
             </div>
 
-            <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">
               {incident.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400">
-              <span className="inline-flex items-center gap-1.5 font-mono text-slate-200">
-                <Server className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-500">
+              <span className="inline-flex items-center gap-1.5 font-mono text-zinc-800">
+                <Server className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
                 {incident.service}
               </span>
               {incident.environment ? (
-                <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] uppercase text-slate-300">
+                <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] uppercase text-zinc-600">
                   {incident.environment}
                 </span>
               ) : null}
               <span>
                 Ack due:{' '}
-                <strong className="font-mono font-medium text-slate-200">
+                <strong className="font-mono font-medium text-zinc-800">
                   {formatDateTime(slaTargets.ackDueAt)}
                 </strong>
               </span>
               <span>
                 Resolve due:{' '}
-                <strong className="font-mono font-medium text-slate-200">
+                <strong className="font-mono font-medium text-zinc-800">
                   {formatDateTime(slaTargets.resolveDueAt)}
                 </strong>
               </span>
-              <span className="font-mono">
+              <span className="font-mono text-zinc-500">
                 Updated {formatRelativeTime(incident.updatedAt || incident.createdAt)}
               </span>
             </div>
@@ -332,7 +335,7 @@ export function IncidentDetailPage() {
               type="button"
               onClick={() => setEditOpen(true)}
               disabled={Boolean(busyAction)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-700 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:opacity-50"
             >
               <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Edit</span>
@@ -341,7 +344,7 @@ export function IncidentDetailPage() {
               type="button"
               onClick={() => setDeleteOpen(true)}
               disabled={Boolean(busyAction)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-300 transition-colors hover:bg-rose-500/20 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100 disabled:opacity-50"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Delete</span>
@@ -351,9 +354,9 @@ export function IncidentDetailPage() {
 
         {/* Lifecycle Transitions */}
         {allowedTransitions.length > 0 ? (
-          <div className="mt-5 border-t border-slate-800/80 pt-4">
+          <div className="mt-5 border-t border-zinc-200 pt-4">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              <span className="mr-1 font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-500">
                 Transitions
               </span>
               {allowedTransitions.map((nextStatus) => {
@@ -365,7 +368,7 @@ export function IncidentDetailPage() {
                     type="button"
                     disabled={Boolean(busyAction)}
                     onClick={() => handleTransitionClick(nextStatus)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${cfg.className}`}
+                    className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${cfg.className}`}
                   >
                     {isBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : null}
                     <span>{cfg.label}</span>
@@ -377,17 +380,17 @@ export function IncidentDetailPage() {
             {resolveOpen ? (
               <form
                 onSubmit={handleResolveSubmit}
-                className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4"
+                className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 text-emerald-950"
               >
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="resolution-summary-input"
-                    className="flex items-center gap-1.5 text-xs font-semibold text-emerald-200"
+                    className="flex items-center gap-1.5 text-xs font-semibold text-emerald-900"
                   >
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                     <span>Resolution Summary</span>
                   </label>
-                  <span className="font-mono text-[11px] text-slate-400">Optional · max 3000 chars</span>
+                  <span className="font-mono text-[11px] text-emerald-800/75">Optional · max 3000 chars</span>
                 </div>
 
                 <textarea
@@ -399,10 +402,10 @@ export function IncidentDetailPage() {
                     if (resolutionError) setResolutionError(null);
                   }}
                   placeholder="Document root cause, mitigation applied, and verification results..."
-                  className="mt-2.5 w-full rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500/60 focus:outline-none"
+                  className="mt-2.5 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
                 />
                 {resolutionError ? (
-                  <p className="mt-1.5 text-xs text-rose-400">{resolutionError}</p>
+                  <p className="mt-1.5 text-xs text-rose-600">{resolutionError}</p>
                 ) : null}
 
                 <div className="mt-3 flex items-center justify-end gap-2">
@@ -410,14 +413,14 @@ export function IncidentDetailPage() {
                     type="button"
                     disabled={busyAction === 'status:resolved'}
                     onClick={() => setResolveOpen(false)}
-                    className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 disabled:opacity-50"
+                    className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:opacity-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={busyAction === 'status:resolved'}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-emerald-700 disabled:opacity-60"
                   >
                     {busyAction === 'status:resolved' ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -435,21 +438,21 @@ export function IncidentDetailPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Left Column: Description, Resolution Summary & Timeline */}
         <div className="space-y-6 lg:col-span-2">
-          <section className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <section className="rounded-lg border border-zinc-200 bg-white p-5">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
               Incident Description
             </h2>
-            <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
+            <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-zinc-700">
               {incident.description}
             </p>
 
             {incident.resolutionSummary || incident.status === 'resolved' ? (
-              <div className="mt-5 rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <div className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 text-emerald-950">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-800">
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                   <span>Resolution Summary</span>
                 </div>
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-emerald-950">
                   {incident.resolutionSummary || 'Resolved without an additional summary note.'}
                 </p>
               </div>
@@ -462,19 +465,19 @@ export function IncidentDetailPage() {
         {/* Right Sidebar: Quick Controls, Linked Runbook, SLA Metadata */}
         <aside className="space-y-6">
           {/* Quick-Update Controls */}
-          <section className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5">
+          <section className="rounded-lg border border-zinc-200 bg-white p-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 Incident Triage Controls
               </h2>
               {busyAction && !busyAction.startsWith('status:') ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-cyan-400" aria-hidden="true" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-600" aria-hidden="true" />
               ) : null}
             </div>
 
             <div className="mt-4 space-y-4">
               <div>
-                <label htmlFor="quick-assignee" className="mb-1.5 block text-xs font-medium text-slate-300">
+                <label htmlFor="quick-assignee" className="mb-1.5 block text-xs font-medium text-zinc-700">
                   Assignee
                 </label>
                 <select
@@ -484,7 +487,7 @@ export function IncidentDetailPage() {
                   onChange={(e) =>
                     handlePatch('assignee', { assignee: e.target.value ? e.target.value : null })
                   }
-                  className="w-full rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 focus:border-cyan-500/60 focus:outline-none disabled:opacity-60"
+                  className={selectControlClass}
                 >
                   <option value="">Unassigned</option>
                   {userOptions.map((u) => {
@@ -499,7 +502,7 @@ export function IncidentDetailPage() {
               </div>
 
               <div>
-                <label htmlFor="quick-severity" className="mb-1.5 block text-xs font-medium text-slate-300">
+                <label htmlFor="quick-severity" className="mb-1.5 block text-xs font-medium text-zinc-700">
                   Severity
                 </label>
                 <select
@@ -507,7 +510,7 @@ export function IncidentDetailPage() {
                   value={incident.severity}
                   disabled={Boolean(busyAction)}
                   onChange={(e) => handlePatch('severity', { severity: e.target.value })}
-                  className="w-full rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 focus:border-cyan-500/60 focus:outline-none disabled:opacity-60"
+                  className={selectControlClass}
                 >
                   {SEVERITIES.map((sev) => (
                     <option key={sev} value={sev}>
@@ -518,7 +521,7 @@ export function IncidentDetailPage() {
               </div>
 
               <div>
-                <label htmlFor="quick-runbook" className="mb-1.5 block text-xs font-medium text-slate-300">
+                <label htmlFor="quick-runbook" className="mb-1.5 block text-xs font-medium text-zinc-700">
                   Linked Runbook
                 </label>
                 <select
@@ -530,7 +533,7 @@ export function IncidentDetailPage() {
                       linkedRunbook: e.target.value ? e.target.value : null,
                     })
                   }
-                  className="w-full rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 focus:border-cyan-500/60 focus:outline-none disabled:opacity-60"
+                  className={selectControlClass}
                 >
                   <option value="">None linked</option>
                   {runbookOptions.map((rb) => {
@@ -547,18 +550,18 @@ export function IncidentDetailPage() {
           </section>
 
           {/* Linked Runbook Preview Card */}
-          <section className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5">
+          <section className="rounded-lg border border-zinc-200 bg-white p-5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <BookOpen className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                   Runbook Playbook
                 </h2>
               </div>
               {linkedRunbookId ? (
                 <Link
                   to={`/runbooks/${linkedRunbookId}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
                 >
                   <span>Open</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -572,14 +575,14 @@ export function IncidentDetailPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       to={`/runbooks/${linkedRunbookId}`}
-                      className="text-sm font-semibold text-white hover:text-cyan-300"
+                      className="text-sm font-semibold text-zinc-900 hover:text-indigo-600"
                     >
                       {linkedRunbook.title}
                     </Link>
                   </div>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2">
                     {linkedRunbook.service ? (
-                      <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+                      <span className="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] text-zinc-700">
                         {linkedRunbook.service}
                       </span>
                     ) : null}
@@ -590,28 +593,28 @@ export function IncidentDetailPage() {
                 </div>
 
                 {linkedRunbook.summary ? (
-                  <p className="text-xs leading-relaxed text-slate-300">{linkedRunbook.summary}</p>
+                  <p className="text-xs leading-relaxed text-zinc-600">{linkedRunbook.summary}</p>
                 ) : null}
 
                 {checklistPreview.length > 0 ? (
-                  <div className="space-y-2 border-t border-slate-800/80 pt-3">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="space-y-2 border-t border-zinc-200 pt-3">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                       Checklist Preview ({checklistPreview.length} steps)
                     </p>
                     <ol className="space-y-2">
                       {checklistPreview.slice(0, 3).map((step, idx) => (
                         <li
                           key={step._id || step.stepOrder || idx}
-                          className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-2.5 text-xs"
+                          className="rounded-md border border-zinc-200 bg-zinc-50/70 p-2.5 text-xs"
                         >
-                          <div className="font-medium text-slate-200">
-                            <span className="mr-1.5 font-mono text-cyan-400">
+                          <div className="font-medium text-zinc-800">
+                            <span className="mr-1.5 font-mono text-indigo-600">
                               {step.stepOrder ?? idx + 1}.
                             </span>
                             {step.title}
                           </div>
                           {step.command ? (
-                            <code className="mt-1.5 block truncate rounded bg-slate-900 px-2 py-1 font-mono text-[11px] text-cyan-300">
+                            <code className="mt-1.5 block truncate rounded border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 font-mono text-[11px] text-zinc-100">
                               {step.command}
                             </code>
                           ) : null}
@@ -621,7 +624,7 @@ export function IncidentDetailPage() {
                     {checklistPreview.length > 3 ? (
                       <Link
                         to={`/runbooks/${linkedRunbookId}`}
-                        className="inline-block text-xs font-medium text-cyan-400 hover:text-cyan-300"
+                        className="inline-block text-xs font-medium text-indigo-600 hover:text-indigo-700"
                       >
                         +{checklistPreview.length - 3} more steps in full runbook →
                       </Link>
@@ -630,58 +633,58 @@ export function IncidentDetailPage() {
                 ) : null}
               </div>
             ) : (
-              <p className="mt-3 text-xs leading-relaxed text-slate-400">
+              <p className="mt-3 text-xs leading-relaxed text-zinc-500">
                 No runbook linked yet. Choose a playbook above to surface remediation steps here.
               </p>
             )}
           </section>
 
           {/* SLA & Audit Metadata */}
-          <section className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-5">
+          <section className="rounded-lg border border-zinc-200 bg-white p-5">
             <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-slate-400" aria-hidden="true" />
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <Clock className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                 SLA &amp; Audit Metadata
               </h2>
             </div>
 
-            <dl className="mt-4 space-y-2.5 text-xs">
-              <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-2">
-                <dt className="text-slate-400">Reporter</dt>
-                <dd className="font-medium text-slate-200">
+            <dl className="mt-4 divide-y divide-zinc-100 text-xs">
+              <div className="flex justify-between gap-2 py-2 first:pt-0 last:pb-0">
+                <dt className="text-zinc-500">Reporter</dt>
+                <dd className="font-medium text-zinc-900">
                   {incident.reporter?.name || 'Unknown'}
                 </dd>
               </div>
-              <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-2">
-                <dt className="text-slate-400">Opened</dt>
-                <dd className="font-mono text-slate-200">{formatDateTime(incident.createdAt)}</dd>
+              <div className="flex justify-between gap-2 py-2 first:pt-0 last:pb-0">
+                <dt className="text-zinc-500">Opened</dt>
+                <dd className="font-mono text-zinc-800">{formatDateTime(incident.createdAt)}</dd>
               </div>
-              <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-2">
-                <dt className="text-slate-400">Ack Target</dt>
-                <dd className="font-mono text-slate-200">{formatDateTime(slaTargets.ackDueAt)}</dd>
+              <div className="flex justify-between gap-2 py-2 first:pt-0 last:pb-0">
+                <dt className="text-zinc-500">Ack Target</dt>
+                <dd className="font-mono text-zinc-800">{formatDateTime(slaTargets.ackDueAt)}</dd>
               </div>
-              <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-2">
-                <dt className="text-slate-400">Resolve Target</dt>
-                <dd className="font-mono text-slate-200">{formatDateTime(slaTargets.resolveDueAt)}</dd>
+              <div className="flex justify-between gap-2 py-2 first:pt-0 last:pb-0">
+                <dt className="text-zinc-500">Resolve Target</dt>
+                <dd className="font-mono text-zinc-800">{formatDateTime(slaTargets.resolveDueAt)}</dd>
               </div>
               {incident.acknowledgedAt ? (
-                <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-2">
-                  <dt className="text-slate-400">Acknowledged</dt>
-                  <dd className="font-mono text-slate-200">
+                <div className="flex justify-between gap-2 py-2 first:pt-0 last:pb-0">
+                  <dt className="text-zinc-500">Acknowledged</dt>
+                  <dd className="font-mono text-zinc-800">
                     {formatDateTime(incident.acknowledgedAt)}
                   </dd>
                 </div>
               ) : null}
               {incident.mitigatedAt ? (
-                <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-2">
-                  <dt className="text-slate-400">Mitigated</dt>
-                  <dd className="font-mono text-slate-200">{formatDateTime(incident.mitigatedAt)}</dd>
+                <div className="flex justify-between gap-2 py-2 first:pt-0 last:pb-0">
+                  <dt className="text-zinc-500">Mitigated</dt>
+                  <dd className="font-mono text-zinc-800">{formatDateTime(incident.mitigatedAt)}</dd>
                 </div>
               ) : null}
               {incident.resolvedAt ? (
-                <div className="flex justify-between gap-2">
-                  <dt className="text-slate-400">Resolved</dt>
-                  <dd className="font-mono text-emerald-300">
+                <div className="flex justify-between gap-2 py-2 first:pt-0 last:pb-0">
+                  <dt className="text-zinc-500">Resolved</dt>
+                  <dd className="font-mono font-medium text-emerald-700">
                     {formatDateTime(incident.resolvedAt)}
                   </dd>
                 </div>

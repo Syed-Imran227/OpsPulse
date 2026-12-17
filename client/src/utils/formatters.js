@@ -2,53 +2,53 @@ export const SEVERITY_META = {
   'SEV-1': {
     label: 'SEV-1',
     title: 'Critical Outage',
-    badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
-    barClass: 'bg-rose-500',
-    dotClass: 'bg-rose-400',
+    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+    barClass: 'bg-rose-600',
+    dotClass: 'bg-rose-600',
   },
   'SEV-2': {
     label: 'SEV-2',
     title: 'Major Degradation',
-    badgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/40',
+    badgeClass: 'bg-orange-50 text-orange-700 border-orange-200',
     barClass: 'bg-orange-500',
-    dotClass: 'bg-orange-400',
+    dotClass: 'bg-orange-500',
   },
   'SEV-3': {
     label: 'SEV-3',
     title: 'Minor Impact',
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
-    barClass: 'bg-amber-400',
-    dotClass: 'bg-amber-400',
+    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+    barClass: 'bg-amber-500',
+    dotClass: 'bg-amber-500',
   },
   'SEV-4': {
     label: 'SEV-4',
     title: 'Low / Advisory',
-    badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
-    barClass: 'bg-sky-500',
-    dotClass: 'bg-sky-400',
+    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+    barClass: 'bg-slate-500',
+    dotClass: 'bg-slate-500',
   },
 };
 
 export const STATUS_META = {
   open: {
     label: 'Open',
-    badgeClass: 'bg-rose-500/10 text-rose-300 border-rose-500/30',
-    dotClass: 'bg-rose-400',
+    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+    dotClass: 'bg-rose-600',
   },
   investigating: {
     label: 'Investigating',
-    badgeClass: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
-    dotClass: 'bg-amber-400',
+    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+    dotClass: 'bg-amber-500',
   },
   mitigated: {
     label: 'Mitigated',
-    badgeClass: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
-    dotClass: 'bg-cyan-400',
+    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    dotClass: 'bg-indigo-500',
   },
   resolved: {
     label: 'Resolved',
-    badgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
-    dotClass: 'bg-emerald-400',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    dotClass: 'bg-emerald-600',
   },
 };
 

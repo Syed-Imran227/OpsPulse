@@ -171,16 +171,16 @@ export function RunbooksPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">
               Runbook Library
             </h1>
             {!loading && !error ? (
-              <span className="rounded-md border border-slate-800 bg-slate-900 px-2 py-0.5 font-mono text-xs text-slate-300">
+              <span className="rounded-md border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-xs text-zinc-600">
                 {pagination.total} {pagination.total === 1 ? 'playbook' : 'playbooks'}
               </span>
             ) : null}
           </div>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-zinc-600">
             Standardized diagnostic playbooks, copy-ready CLI commands, and severity checklists.
           </p>
         </div>
@@ -190,7 +190,7 @@ export function RunbooksPage() {
             type="button"
             onClick={() => fetchRunbooks({ isRefresh: true })}
             disabled={loading || refreshing}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
             <span>{refreshing ? 'Refreshing...' : 'Refresh'}</span>
@@ -199,7 +199,7 @@ export function RunbooksPage() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-cyan-400"
+            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-indigo-700"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>New Runbook</span>
@@ -210,13 +210,13 @@ export function RunbooksPage() {
       {/* Filter Toolbar */}
       <section
         aria-label="Filter runbooks"
-        className="rounded-xl border border-slate-800/90 bg-slate-900/85 p-4"
+        className="rounded-lg border border-zinc-200 bg-white p-4"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
           {/* Search query */}
           <div className="relative lg:col-span-4">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400"
               aria-hidden="true"
             />
             <input
@@ -225,14 +225,14 @@ export function RunbooksPage() {
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search title, summary, service, tag..."
               aria-label="Search runbooks"
-              className="w-full rounded-lg border border-slate-800 bg-slate-950/90 py-2 pr-3 pl-9 text-xs text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/60 focus:outline-none"
+              className="w-full rounded-md border border-zinc-300 bg-white py-2 pr-3 pl-9 text-xs text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none"
             />
           </div>
 
           {/* Service filter */}
           <div className="relative lg:col-span-3">
             <Server
-              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"
+              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"
               aria-hidden="true"
             />
             <input
@@ -241,7 +241,7 @@ export function RunbooksPage() {
               onChange={(e) => setServiceInput(e.target.value)}
               placeholder="Exact service (e.g. session-cache)"
               aria-label="Filter by service"
-              className="w-full rounded-lg border border-slate-800 bg-slate-950/90 py-2 pr-3 pl-8 font-mono text-xs text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/60 focus:outline-none"
+              className="w-full rounded-md border border-zinc-300 bg-white py-2 pr-3 pl-8 font-mono text-xs text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none"
             />
           </div>
 
@@ -251,7 +251,7 @@ export function RunbooksPage() {
               value={severityScope}
               onChange={(e) => handleSeverityChange(e.target.value)}
               aria-label="Filter by severity scope"
-              className="w-full rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-2 text-xs text-slate-100 transition-colors focus:border-cyan-500/60 focus:outline-none"
+              className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none"
             >
               <option value="">All Severities</option>
               {SEVERITIES.map((sev) => (
@@ -265,7 +265,7 @@ export function RunbooksPage() {
           {/* Tag filter */}
           <div className="relative lg:col-span-2">
             <Tag
-              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"
+              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"
               aria-hidden="true"
             />
             <input
@@ -274,7 +274,7 @@ export function RunbooksPage() {
               onChange={(e) => setTagInput(e.target.value)}
               placeholder="Exact tag (e.g. redis)"
               aria-label="Filter by tag"
-              className="w-full rounded-lg border border-slate-800 bg-slate-950/90 py-2 pr-3 pl-8 font-mono text-xs text-slate-100 placeholder-slate-500 transition-colors focus:border-cyan-500/60 focus:outline-none"
+              className="w-full rounded-md border border-zinc-300 bg-white py-2 pr-3 pl-8 font-mono text-xs text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 focus:outline-none"
             />
           </div>
 
@@ -285,7 +285,7 @@ export function RunbooksPage() {
               onClick={handleResetFilters}
               disabled={!hasActiveFilters}
               title="Reset Filters"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-45"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="lg:sr-only">Reset Filters</span>
@@ -298,19 +298,19 @@ export function RunbooksPage() {
       {error ? (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-rose-400" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-rose-600" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-rose-100">Unable to load runbook library</p>
-              <p className="mt-0.5 text-xs text-rose-200/90">{error}</p>
+              <p className="font-semibold text-rose-800">Unable to load runbook library</p>
+              <p className="mt-0.5 text-xs text-rose-700">{error}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => fetchRunbooks({ isRefresh: true })}
-            className="shrink-0 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-500/30"
+            className="shrink-0 rounded-md border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100"
           >
             Retry
           </button>
@@ -323,19 +323,19 @@ export function RunbooksPage() {
           {[1, 2, 3, 4, 5, 6].map((idx) => (
             <div
               key={idx}
-              className="flex h-56 flex-col justify-between rounded-xl border border-slate-800/80 bg-slate-900/70 p-5"
+              className="flex h-56 flex-col justify-between rounded-lg border border-zinc-200 bg-white p-5"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="h-5 w-28 animate-pulse rounded bg-slate-800" />
-                  <div className="h-5 w-16 animate-pulse rounded bg-slate-800" />
+                  <div className="h-5 w-28 animate-pulse rounded bg-zinc-200" />
+                  <div className="h-5 w-16 animate-pulse rounded bg-zinc-200" />
                 </div>
-                <div className="h-5 w-4/5 animate-pulse rounded bg-slate-800" />
-                <div className="h-12 w-full animate-pulse rounded bg-slate-800/70" />
+                <div className="h-5 w-4/5 animate-pulse rounded bg-zinc-200" />
+                <div className="h-12 w-full animate-pulse rounded bg-zinc-100" />
               </div>
-              <div className="flex items-center justify-between border-t border-slate-800/70 pt-3">
-                <div className="h-4 w-24 animate-pulse rounded bg-slate-800" />
-                <div className="h-4 w-16 animate-pulse rounded bg-slate-800" />
+              <div className="flex items-center justify-between border-t border-zinc-100 pt-3">
+                <div className="h-4 w-24 animate-pulse rounded bg-zinc-200" />
+                <div className="h-4 w-16 animate-pulse rounded bg-zinc-200" />
               </div>
             </div>
           ))}
@@ -354,7 +354,7 @@ export function RunbooksPage() {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700"
+                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset Filters</span>
@@ -363,7 +363,7 @@ export function RunbooksPage() {
               <button
                 type="button"
                 onClick={handleOpenCreate}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+                className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs transition-colors hover:bg-indigo-700"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>New Runbook</span>
@@ -386,15 +386,15 @@ export function RunbooksPage() {
                     if (e.target.closest('a, button')) return;
                     if (id) navigate(`/runbooks/${id}`);
                   }}
-                  className="group flex cursor-pointer flex-col justify-between rounded-xl border border-slate-800/90 bg-slate-900/85 p-5 shadow-sm transition-all hover:border-cyan-500/40 hover:bg-slate-900"
+                  className="group flex cursor-pointer flex-col justify-between rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300"
                 >
                   <div>
                     {/* Top badges + Edit trigger */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <SeverityBadge severity={rb.severityScope} />
-                        <span className="inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-950 px-2 py-0.5 font-mono text-[11px] font-medium text-cyan-300">
-                          <Server className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 rounded border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-700">
+                          <Server className="h-3 w-3 text-zinc-500" aria-hidden="true" />
                           <span>{rb.service}</span>
                         </span>
                       </div>
@@ -406,7 +406,7 @@ export function RunbooksPage() {
                           handleOpenEdit(rb);
                         }}
                         aria-label={`Edit ${rb.title}`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-800 bg-slate-950/90 px-2.5 py-1 text-[11px] font-medium text-slate-300 transition-colors hover:border-slate-700 hover:bg-slate-800 hover:text-white"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50"
                       >
                         <Pencil className="h-3 w-3" aria-hidden="true" />
                         <span>Edit</span>
@@ -414,16 +414,16 @@ export function RunbooksPage() {
                     </div>
 
                     {/* Title & Summary */}
-                    <h2 className="mt-3.5 text-base font-semibold leading-snug text-white">
+                    <h2 className="mt-3.5 text-base font-semibold leading-snug tracking-tight text-zinc-900">
                       <Link
                         to={`/runbooks/${id}`}
-                        className="transition-colors group-hover:text-cyan-300 focus:outline-none"
+                        className="transition-colors group-hover:text-indigo-600 focus:outline-none"
                       >
                         {rb.title}
                       </Link>
                     </h2>
 
-                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-zinc-600">
                       {rb.summary}
                     </p>
 
@@ -439,7 +439,7 @@ export function RunbooksPage() {
                               setTagInput(tag);
                             }}
                             title={`Filter by tag "${tag}"`}
-                            className="rounded border border-slate-800 bg-slate-950/80 px-2 py-0.5 font-mono text-[11px] text-slate-300 transition-colors hover:border-cyan-500/40 hover:text-cyan-300"
+                            className="rounded border border-zinc-200 bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-600 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900"
                           >
                             #{tag}
                           </button>
@@ -449,25 +449,25 @@ export function RunbooksPage() {
                   </div>
 
                   {/* Card Footer */}
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-800/80 pt-3.5 text-xs">
-                    <div className="flex items-center gap-3 text-slate-400">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-300">
-                        <ListChecks className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+                  <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-3.5 text-xs">
+                    <div className="flex items-center gap-3 text-zinc-500">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-600">
+                        <ListChecks className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
                         <span>
                           {stepCount} {stepCount === 1 ? 'step' : 'steps'}
                         </span>
                       </span>
-                      <span className="text-slate-600" aria-hidden="true">
+                      <span className="text-zinc-300" aria-hidden="true">
                         ·
                       </span>
-                      <span className="font-mono text-[11px] text-slate-400">
+                      <span className="font-mono text-[11px] text-zinc-500">
                         Updated {formatRelativeTime(rb.updatedAt || rb.createdAt)}
                       </span>
                     </div>
 
                     <Link
                       to={`/runbooks/${id}`}
-                      className="inline-flex items-center gap-1 font-medium text-cyan-400 transition-colors hover:text-cyan-300"
+                      className="inline-flex items-center gap-1 font-medium text-indigo-600 transition-colors hover:text-indigo-700"
                     >
                       <span>Open</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -482,11 +482,11 @@ export function RunbooksPage() {
           {totalPages > 1 ? (
             <nav
               aria-label="Runbook pagination"
-              className="flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-800/90 bg-slate-900/85 px-4 py-3 sm:flex-row"
+              className="flex flex-col items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-white px-4 py-3 sm:flex-row"
             >
-              <p className="font-mono text-xs text-slate-400">
-                Page <span className="font-semibold text-slate-200">{pagination.page}</span> of{' '}
-                <span className="font-semibold text-slate-200">{totalPages}</span> ·{' '}
+              <p className="font-mono text-xs text-zinc-500">
+                Page <span className="font-semibold text-zinc-900">{pagination.page}</span> of{' '}
+                <span className="font-semibold text-zinc-900">{totalPages}</span> ·{' '}
                 <span>{pagination.total} total</span>
               </p>
 
@@ -495,7 +495,7 @@ export function RunbooksPage() {
                   type="button"
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={pagination.page <= 1 || loading}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Previous</span>
@@ -504,7 +504,7 @@ export function RunbooksPage() {
                   type="button"
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={pagination.page >= totalPages || loading}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-700 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

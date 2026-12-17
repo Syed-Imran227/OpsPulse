@@ -3,8 +3,8 @@ import { STATUS_META } from '../utils/formatters';
 export function StatusBadge({ status, size = 'sm' }) {
   const meta = STATUS_META[status] || {
     label: status || 'Unknown',
-    badgeClass: 'bg-slate-800 text-slate-300 border-slate-700',
-    dotClass: 'bg-slate-400',
+    badgeClass: 'bg-zinc-100 text-zinc-700 border-zinc-200',
+    dotClass: 'bg-zinc-400',
   };
 
   const sizeClass =
