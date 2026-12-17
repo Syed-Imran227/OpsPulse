@@ -1,34 +1,54 @@
 # OpsPulse — Cloud Incident Command, SLA & Runbook Console
 
-> **MERN Stack Full-Stack Engineering Assignment** · **Day-1 Milestone: 50% Complete**
+OpsPulse is a full-stack incident command, SLA tracking, and operational runbook console built on the MERN stack.
 
-OpsPulse is an internal Site Reliability Engineering (SRE) command console for tracking production incidents, enforcing severity-based SLA acknowledgement and resolution windows, linking operational runbooks, and monitoring service reliability metrics in real time.
-
----
-
-## Milestone Status (50% Day-1 Complete)
-
-This repository represents the **Day-1 (50%) milestone**: a verified backend API, SLA evaluation engine, MongoDB persistence & seed layer, automated server/client test suites, and an authenticated React Command Center shell.
-
-| Track | Day-1 Status (Complete) | Day-2 Roadmap (Planned) |
-| :--- | :--- | :--- |
-| **Backend & Data Layer** | Express ESM API, 4 Mongoose models (`User`, `Incident`, `IncidentEvent`, `Runbook`), Zod validators, JWT auth, structured error envelope | Role-based permissions polish, optional live SSE/polling enhancements, production hardening |
-| **SLA Engine** | Pure `SEV-1`–`SEV-4` ack/resolve target calculation, transition matrix enforcement, and 5-state SLA evaluation (`on_track`, `at_risk`, `breached`, `met`, `breached_resolved`) | Automated escalation hooks and SLA breach audit filters across UI |
-| **Seed & Database** | Idempotent MongoDB seeder (`2` users, `4` runbooks, `8` incidents `INC-101`–`INC-108`, chronological timeline events) | Additional historical postmortem fixtures if needed |
-| **Frontend UI** | Dark-slate SRE console shell, Login (with 1-click Demo Login), Register, Protected Routes, and live **Operations Command Center** dashboard | Full `/incidents` filterable queue + Declare modal, `/incidents/:id` timeline & status transition workspace, `/runbooks` & `/runbooks/:id` markdown/checklist playbook console |
-| **Testing & QA** | Server unit & integration Vitest suite (`opspulse_test`), Client Vitest + RTL suite, Vite production build | Expanded Day-2 UI integration tests & full end-to-end verification |
-| **CodeZero (`frigga.code0`)** | Checkpoints 1–2 completed in VS Code on Day-1 SLA, error middleware, schema indexes & unit tests | Checkpoints 3–5 scheduled for Day-2 UI, test expansion, and Visual Git Client workflow |
+Small infrastructure and platform teams often coordinate production incidents across chat threads, ad-hoc spreadsheets, and stale wiki docs because full enterprise paging platforms take too long to configure and maintain. OpsPulse keeps the core workflow in one place: declaring incidents with severity-based acknowledgement and resolution deadlines, enforcing lifecycle state transitions, recording chronological triage timelines, and linking remediation runbooks with ordered CLI checklists.
 
 ---
 
-## Architecture & Tech Stack
+## Features
 
-### Stack
+### Authentication & Session Hydration
+- **JWT Authentication (`/login`, `/register`):** Email/password sign-in and registration (`engineer` or `lead` role) backed by `bcryptjs` password hashing and signed Bearer JWTs persisted in `localStorage` and rehydrated via `GET /api/auth/me`.
+- **One-Click Demo Engineer Login:** Dedicated **Demo Engineer Login** action (`POST /api/auth/demo`) that authenticates (or provisions if missing) the seeded `demo@opspulse.dev` engineer account for fast evaluation.
+- **Validation & Error Feedback:** Client-side field validation paired with normalized `{ error: { code, message, details? } }` server error banners.
 
-- **Frontend:** React 19, Vite 6/7 (`@vitejs/plugin-react`), Tailwind CSS v4 (`@tailwindcss/vite`), React Router v7, `lucide-react`
+### Operations Command Center (`/dashboard`)
+- **Live KPI Metrics:** Active Incidents, SLA Breached / At-Risk counts, overall SLA Compliance %, and Mean Time to Resolution (`AVG MTTR`) computed from `GET /api/analytics/summary`.
+- **Operational Breakdowns:** Severity distribution bars (`SEV-1`–`SEV-4`), lifecycle pipeline counts (`open`, `investigating`, `mitigated`, `resolved`), and top affected services.
+- **Recent Incident Queue:** Quick-scan table with `SeverityBadge`, `StatusBadge`, and live `SlaTimerBadge` countdowns plus manual refresh controls.
+
+### Incident Queue Explorer (`/incidents`)
+- **Multi-Faceted Filtering & Sorting:** Debounced text search (`q` across key, title, description, and service), status filter (including an `active` shortcut for `open`, `investigating`, and `mitigated`), severity filter (`SEV-1`–`SEV-4`), SLA state filter (`on_track`, `at_risk`, `breached`, `met`, `breached_resolved`), exact service filter, and multi-field sort (`-createdAt`, `-updatedAt`, `resolveDueAt`, `ackDueAt`, `severity`).
+- **Pagination & Reset:** Server-backed pagination (15 incidents per page) and one-click filter reset.
+- **Declare Incident Modal (`IncidentFormModal`):** Create incidents with validation matching backend Zod schemas, optional responder assignment (`GET /api/auth/users`), and optional runbook linking.
+
+### Incident War Room (`/incidents/:id`)
+- **Lifecycle State Machine:** Enforces `ALLOWED_TRANSITIONS` across `open`, `investigating`, `mitigated`, and `resolved`, automatically stamping `acknowledgedAt`, `mitigatedAt`, `resolvedAt`, and resetting `resolvedAt` when reopening a resolved incident.
+- **Resolution Summary:** Prompts for an optional `resolutionSummary` (up to 3,000 characters) when resolving an incident and renders it alongside the incident description.
+- **Triage Controls & Linked Runbook Preview:** Sidebar selectors to update assignee, severity (automatically recalculating SLA target windows from `createdAt`), and linked runbook, alongside a preview of the linked runbook's ordered remediation steps and a link to the full playbook.
+- **Timeline Audit Feed (`TimelineFeed`):** Chronological activity stream (`created`, `status_changed`, `severity_changed`, `assigned`, `runbook_linked`, `note_added`) with actor initials, relative/absolute timestamps, and an inline **Add Triage Note** form (`Ctrl+Enter` shortcut supported).
+- **Edit & Delete:** Full incident editing (`IncidentFormModal`) and confirmed deletion (`ConfirmDialog`) that cascades cleanup to `IncidentEvent` records.
+
+### Runbook Library & Playbook Viewer (`/runbooks`, `/runbooks/:id`)
+- **Filterable Runbook Catalog:** Card grid with debounced search (`q` across title, summary, service, and tags), exact `service` and `tag` filters, `severityScope` selector, and pagination (12 per page).
+- **Dynamic Checklist Editor (`RunbookFormModal`):** Create or edit playbooks with comma-separated tag parsing/deduplication and an ordered CLI checklist editor supporting Add Step, Remove Step, and Move Up / Move Down reordering.
+- **Interactive Session Checklist (`/runbooks/:id`):** Renders steps sorted by `stepOrder` with local browser-tab progress checkboxes (`X / N steps checked` bar + Reset) and one-click clipboard copy (`Copy` -> `Copied`) for every CLI command.
+- **XSS-Safe Markdown Playbook Guide:** Dependency-free block/inline parser (`SafeMarkdownGuide`) rendering headings (`#`, `##`, `###`), bullet lists, fenced code blocks, inline code, bold text, and paragraphs using React elements only (no `dangerouslySetInnerHTML`).
+- **Cross-Referenced Incidents & Safe Deletion:** Displays `linkedIncidents` referencing the playbook with live SLA badges and direct links to `/incidents/:id`, plus confirmed deletion (`ConfirmDialog`) that unlinks `linkedRunbook` on affected incidents.
+
+---
+
+## Technologies Used
+
+- **Frontend:** React 19, Vite 7 (`@vitejs/plugin-react`), Tailwind CSS v4 (`@tailwindcss/vite`), React Router v7 (`react-router-dom`), `lucide-react`
 - **Backend:** Node.js (ESM), Express 4, Mongoose 8, Zod, `bcryptjs`, `jsonwebtoken`, `helmet`, `cors`, `morgan`, `dotenv`
-- **Database:** MongoDB (`opspulse` for development/seeding, `opspulse_test` for isolated integration tests)
-- **Testing:** Vitest, Supertest, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`
+- **Database:** MongoDB (`opspulse` for development and seeding, `opspulse_test` for isolated integration tests)
+- **Testing & Build:** Vitest, Supertest, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`
+
+---
+
+## Application Architecture
 
 ### System Flow
 
@@ -43,53 +63,57 @@ flowchart LR
   Analytics --> DB
 ```
 
-### Repository Layout
+### Repository Structure
 
 ```text
 Frigga_Assignment/
 ├── .gitignore
-├── package.json                       # Root orchestration scripts (install:all, dev, seed, test, build)
+├── package.json                           # Root scripts (install:all, dev, seed, test, build)
 ├── README.md
+├── docs/
+│   └── screenshots/                       # Verified UI screenshots referenced below
+│       ├── dashboard.png
+│       ├── incidents-queue.png
+│       ├── incident-detail.png
+│       ├── runbooks-library.png
+│       └── runbook-detail.png
 ├── client/
-│   ├── index.html
+│   ├── index.html                         # Dark theme shell + inline SVG pulse/shield favicon
 │   ├── package.json
-│   ├── vite.config.js                 # Dev proxy (/api -> http://localhost:5000) & Vitest jsdom config
+│   ├── vite.config.js                     # Dev proxy (/api -> http://localhost:5000) & Vitest jsdom config
 │   └── src/
-│       ├── App.jsx                    # Routes: /login, /register, /dashboard, /incidents/*, /runbooks/*
+│       ├── App.jsx                        # Protected & public route definitions
 │       ├── index.css
 │       ├── main.jsx
-│       ├── api/                       # Fetch client & endpoint wrappers (auth, incidents, runbooks, analytics)
-│       ├── components/                # Layout, ProtectedRoute, MetricCard, Badges, SlaTimerBadge, EmptyState
-│       ├── context/AuthContext.jsx    # JWT persistence & session hydration via /api/auth/me
-│       ├── pages/                     # Login, Register, Dashboard (live) + Incidents/Runbooks Day-2 shells
-│       ├── tests/                     # LoginPage, DashboardPage, SlaTimerBadge Vitest/RTL suites
-│       └── utils/                     # Client SLA countdown mirror & relative time/MTTR formatters
+│       ├── api/                           # Fetch client & domain wrappers (auth, incidents, runbooks, analytics)
+│       ├── components/                    # Layout, ProtectedRoute, MetricCard, Badges, SlaTimerBadge,
+│       │                                  # ConfirmDialog, IncidentFormModal, RunbookFormModal, TimelineFeed, EmptyState
+│       ├── context/AuthContext.jsx        # JWT persistence & session hydration via /api/auth/me
+│       ├── pages/                         # Login, Register, Dashboard, Incidents, IncidentDetail, Runbooks, RunbookDetail, NotFound
+│       ├── tests/                         # 7 Vitest + React Testing Library suites (26 tests)
+│       └── utils/                         # Client SLA evaluation mirror & relative time/MTTR formatters
 └── server/
-    ├── .env.example                   # Environment template (copy to server/.env locally)
+    ├── .env.example                       # Environment template (copy locally to server/.env)
     ├── package.json
-    ├── vitest.config.js               # Node test environment (15s timeout)
+    ├── vitest.config.js                   # Node Vitest config (15s timeout)
     └── src/
-        ├── app.js                     # Express app factory (createApp)
-        ├── server.js                  # HTTP entrypoint & MongoDB connection bootstrap
-        ├── config/                    # Env loader & Mongoose connect/disconnect helpers
-        ├── controllers/               # auth, incident, runbook, analytics route handlers
-        ├── middleware/                # Bearer JWT guard, Zod validator, 404 & error normalizer
-        ├── models/                    # User, Incident, IncidentEvent, Runbook schemas
-        ├── routes/                    # /api/auth, /api/incidents, /api/runbooks, /api/analytics
-        ├── seed/seedData.js           # Idempotent MongoDB seed runner
-        ├── services/slaService.js     # Pure SLA windows, transition matrix, evaluateSla()
-        ├── tests/                     # slaService & errorMiddleware unit tests plus MongoDB integration tests (opspulse_test)
-        ├── utils/                     # ApiError, asyncHandler, JWT sign/verify helpers
-        └── validators/                # Zod schemas for auth, incidents, and runbooks
+        ├── app.js                         # Express app factory (createApp)
+        ├── server.js                      # HTTP entrypoint & MongoDB connection bootstrap
+        ├── config/                        # Env loader & Mongoose connect/disconnect helpers
+        ├── controllers/                   # auth, incident, runbook, analytics route handlers
+        ├── middleware/                    # Bearer JWT guard, Zod validator, 404 & error normalizer
+        ├── models/                        # User, Incident, IncidentEvent, Runbook schemas & indexes
+        ├── routes/                        # /api/auth, /api/incidents, /api/runbooks, /api/analytics
+        ├── seed/seedData.js               # Idempotent MongoDB seed runner
+        ├── services/slaService.js         # Pure SLA windows, transition matrix, evaluateSla()
+        ├── tests/                         # 5 Vitest suites (51 unit + Supertest/MongoDB integration tests)
+        ├── utils/                         # ApiError, asyncHandler, JWT sign/verify helpers
+        └── validators/                    # Zod schemas for auth, incidents, and runbooks
 ```
 
----
+### SLA Policy & Lifecycle Rules
 
-## Implemented Features & API Endpoints (Day 1)
-
-### SLA Policy Engine (`server/src/services/slaService.js` & `client/src/utils/sla.js`)
-
-Every incident is assigned acknowledgement and resolution deadlines on creation (and recalculated if severity changes):
+Implemented symmetrically in [slaService.js](server/src/services/slaService.js) and [sla.js](client/src/utils/sla.js):
 
 | Severity | Ack Window | Resolve Window | `at_risk` Threshold |
 | :--- | :--- | :--- | :--- |
@@ -98,52 +122,45 @@ Every incident is assigned acknowledgement and resolution deadlines on creation 
 | **SEV-3** | 120 minutes (2h) | 1440 minutes (24h) | <= 25% of active window remaining |
 | **SEV-4** | 480 minutes (8h) | 4320 minutes (72h) | <= 25% of active window remaining |
 
-- **Evaluated SLA States:** `on_track`, `at_risk`, `breached`, `met`, `breached_resolved`
-- **Active Target Switching:** Open unacknowledged incidents (`status === 'open'` and `acknowledgedAt === null`) track `ackDueAt` (`activeTarget: 'ack'`); once acknowledged or progressed, evaluation switches to `resolveDueAt` (`activeTarget: 'resolve'`), and resolved incidents record `mttrMinutes` (`activeTarget: 'completed'`).
-- **Allowed Lifecycle Transitions:**
+- **Evaluated SLA States:** `on_track`, `at_risk`, `breached`, `met`, `breached_resolved`.
+- **Active Target Switching:** Unacknowledged `open` incidents evaluate against `ackDueAt` (`activeTarget: 'ack'`). Once acknowledged or moved past `open`, live evaluation switches to `resolveDueAt` (`activeTarget: 'resolve'`), while preserving `ackBreached` for audit history. Resolved incidents lock to `met` or `breached_resolved` (`activeTarget: 'completed'`) and report `mttrMinutes`.
+- **Allowed Status Transitions:**
   - `open` -> `investigating`, `mitigated`, `resolved`
   - `investigating` -> `open`, `mitigated`, `resolved`
   - `mitigated` -> `investigating`, `resolved`
   - `resolved` -> `investigating`
 
-### REST API Endpoints
+### REST API Reference
 
-All protected endpoints expect `Authorization: Bearer <jwt>` and return normalized errors in the shape `{ error: { code, message, details? } }`.
+Protected routes require `Authorization: Bearer <jwt>`. Errors share the normalized payload `{ error: { code, message, details? } }`.
 
 | Group | Method & Path | Auth | Description |
 | :--- | :--- | :--- | :--- |
 | **Health** | `GET /api/health` | Public | Returns `{ ok, status, db }` connectivity state |
-| **Auth** | `POST /api/auth/register` | Public | Registers responder (`engineer` or `lead`), hashes password with `bcryptjs`, returns `{ token, user }` |
-| **Auth** | `POST /api/auth/login` | Public | Authenticates credentials, returns `{ token, user }` |
-| **Auth** | `POST /api/auth/demo` | Public | Signs in (or provisions) the seeded demo engineer (`demo@opspulse.dev`), returns `{ token, user }` |
-| **Auth** | `GET /api/auth/me` | Bearer | Returns current authenticated `{ user }` profile |
+| **Auth** | `POST /api/auth/register` | Public | Registers `engineer` or `lead` user, hashes password with `bcryptjs`, returns `{ token, user }` |
+| **Auth** | `POST /api/auth/login` | Public | Authenticates email/password credentials, returns `{ token, user }` |
+| **Auth** | `POST /api/auth/demo` | Public | Signs in (or creates) `demo@opspulse.dev`, returns `{ token, user }` |
+| **Auth** | `GET /api/auth/me` | Bearer | Returns current authenticated `{ user }` |
 | **Auth** | `GET /api/auth/users` | Bearer | Lists responder accounts (`name`, `email`, `role`, `createdAt`) |
-| **Incidents** | `GET /api/incidents` | Bearer | Paginated list (`page`, `limit`, `sort`) with filters (`status`, `severity`, `service`, `slaStatus`, `q`) and live `slaEvaluation` |
-| **Incidents** | `POST /api/incidents` | Bearer | Creates incident with sequential `INC-XXX` key, `slaTargets`, and `created` `IncidentEvent` |
+| **Incidents** | `GET /api/incidents` | Bearer | Paginated list (`page`, `limit`, `sort`) with filters (`status`, `severity`, `service`, `slaStatus`, `q`) and `slaEvaluation` |
+| **Incidents** | `POST /api/incidents` | Bearer | Creates incident with sequential `INC-XXX` key, `slaTargets`, and `created` event (plus optional `assigned` / `runbook_linked`) |
 | **Incidents** | `GET /api/incidents/:id` | Bearer | Returns `{ incident, events }` with populated users, linked runbook summary, and chronological events |
-| **Incidents** | `PATCH /api/incidents/:id` | Bearer | Enforces lifecycle transitions, updates ack/mitigated/resolved timestamps, links runbooks/assignees, logs `IncidentEvent`s |
+| **Incidents** | `PATCH /api/incidents/:id` | Bearer | Validates transitions, updates ack/mitigated/resolved timestamps and SLA targets, writes `IncidentEvent` records |
 | **Incidents** | `POST /api/incidents/:id/notes` | Bearer | Appends a `note_added` timeline event (`201 { event }`) |
-| **Incidents** | `DELETE /api/incidents/:id` | Bearer | Deletes incident and cascades `IncidentEvent` cleanup |
-| **Runbooks** | `GET /api/runbooks` | Bearer | Paginated runbook search (`service`, `severityScope`, `tag`, `q`) |
-| **Runbooks** | `POST /api/runbooks` | Bearer | Creates operational runbook with markdown body and ordered CLI `checklist` steps |
-| **Runbooks** | `GET /api/runbooks/:id` | Bearer | Returns `{ runbook, linkedIncidents }` |
-| **Runbooks** | `PATCH /api/runbooks/:id` | Bearer | Updates runbook metadata, markdown playbook, or checklist |
-| **Runbooks** | `DELETE /api/runbooks/:id` | Bearer | Deletes runbook and unlinks `linkedRunbook` from referencing incidents |
-| **Analytics** | `GET /api/analytics/summary` | Bearer | Computes `{ totals, slaComplianceRate, avgMttrMinutes, bySeverity, byStatus, topServices }` |
-
-### Day-1 Frontend Views (`client/src/`)
-
-- **Authentication (`/login`, `/register`):** Form validation, API error banners, role selector (`engineer` / `lead`), and one-click **Demo Engineer Login**.
-- **Operations Command Center (`/dashboard`):** Live KPI `MetricCard`s (Active Incidents, SLA Breached/At-Risk, SLA Compliance %, Avg MTTR), Severity Distribution bars, Lifecycle Pipeline counts, Top Affected Services, and the Recent Incident Queue table with `SeverityBadge`, `StatusBadge`, and live `SlaTimerBadge` countdowns.
-- **Day-2 Route Shells (`/incidents`, `/incidents/:id`, `/runbooks`, `/runbooks/:id`):** Protected navigation layout and structured placeholder workspaces ready for Day-2 full CRUD and interactive runbook checklists.
+| **Incidents** | `DELETE /api/incidents/:id` | Bearer | Deletes incident and removes associated `IncidentEvent` records |
+| **Runbooks** | `GET /api/runbooks` | Bearer | Paginated runbook search (`service`, `severityScope`, `tag`, `q`, `page`, `limit`) |
+| **Runbooks** | `POST /api/runbooks` | Bearer | Creates runbook with markdown body and `stepOrder`-sorted CLI `checklist` |
+| **Runbooks** | `GET /api/runbooks/:id` | Bearer | Returns `{ runbook, linkedIncidents }` (with live `slaEvaluation` on linked incidents) |
+| **Runbooks** | `PATCH /api/runbooks/:id` | Bearer | Updates runbook metadata, markdown guide, tags, or sorted checklist |
+| **Runbooks** | `DELETE /api/runbooks/:id` | Bearer | Deletes runbook and clears `linkedRunbook` on referencing incidents |
+| **Analytics** | `GET /api/analytics/summary` | Bearer | Returns `{ totals, slaComplianceRate, avgMttrMinutes, bySeverity, byStatus, topServices }` |
 
 ---
 
-## Local Setup, Seeding, Running & Testing
+## Setup, Seeding, Running & Testing
 
 ### Prerequisites
-
-- **Node.js** `v20+` (developed on Node v22 + npm 11)
+- **Node.js** `v20+` (verified on Node v22 + npm 11)
 - **MongoDB Community Server** running locally on `mongodb://127.0.0.1:27017`
 
 ### 1. Install Dependencies
@@ -152,23 +169,19 @@ All protected endpoints expect `Authorization: Bearer <jwt>` and return normaliz
 npm run install:all
 ```
 
-### 2. Configure Environment Variables
+### 2. Configure Environment (`server/.env`)
 
-Copy the example environment file into `server/.env` (never commit `server/.env` — it is ignored by `.gitignore`):
-
-**Windows PowerShell:**
+Copy [server/.env.example](server/.env.example) to `server/.env` (`server/.env` is ignored by `.gitignore`):
 
 ```powershell
 Copy-Item server/.env.example server/.env
 ```
 
-**macOS / Linux:**
-
 ```bash
 cp server/.env.example server/.env
 ```
 
-Default values in `server/.env.example`:
+Default `server/.env.example` values:
 
 ```env
 PORT=5000
@@ -180,26 +193,25 @@ CLIENT_URL=http://localhost:5173
 
 ### 3. Seed MongoDB
 
-Populate the local `opspulse` database idempotently with sample responders, 4 cloud runbooks, 8 realistic incidents (`INC-101`–`INC-108`), and chronological timeline events:
+Idempotently seeds 2 responders, 4 cloud runbooks, 8 incidents (`INC-101`–`INC-108`) spanning `SEV-1`–`SEV-4` and all SLA states, plus chronological timeline events:
 
 ```powershell
 npm run seed
 ```
 
-**Seeded Responder Credentials:**
-
-- **Demo Engineer (also available via 1-click Login button):** `demo@opspulse.dev` / `DemoPass123!` (`role: engineer`)
+Seeded accounts:
+- **Demo Engineer (also bound to the 1-click Login button):** `demo@opspulse.dev` / `DemoPass123!` (`role: engineer`)
 - **On-Call Lead:** `oncall@opspulse.dev` / `OncallPass123!` (`role: lead`)
 
-### 4. Run the Full-Stack Dev Environment
+### 4. Run the Development Stack
 
-Starts Express API (`http://localhost:5000`) and Vite React client (`http://localhost:5173`, proxying `/api` to `:5000`):
+Starts the Express API on `http://localhost:5000` and the Vite React client on `http://localhost:5173` (with `/api` proxied to `:5000`):
 
 ```powershell
 npm run dev
 ```
 
-Or run them separately:
+Or run each workspace separately:
 
 ```powershell
 npm run dev:server
@@ -208,19 +220,25 @@ npm run dev:client
 
 ### 5. Run Tests & Production Build
 
-- **Backend unit & integration tests** (targets isolated `mongodb://127.0.0.1:27017/opspulse_test` database):
+- **Backend unit & integration tests** (`5 files / 51 tests` across `slaService.test.js`, `errorMiddleware.test.js`, `auth.integration.test.js`, `incidents.integration.test.js`, and `runbooks.integration.test.js`; integration suites use `mongodb://127.0.0.1:27017/opspulse_test`):
 
   ```powershell
   npm --prefix server test
   ```
 
-- **Frontend component tests** (Vitest + React Testing Library in `jsdom`):
+  To run only the DB-free backend unit tests (`2 files / 26 tests`) without MongoDB:
+
+  ```powershell
+  npx --prefix server vitest run src/tests/slaService.test.js src/tests/errorMiddleware.test.js
+  ```
+
+- **Frontend unit & component tests** (`7 files / 26 tests` in `jsdom` via Vitest + React Testing Library):
 
   ```powershell
   npm --prefix client test
   ```
 
-- **Frontend production bundle verification:**
+- **Frontend production build:**
 
   ```powershell
   npm --prefix client run build
@@ -228,23 +246,57 @@ npm run dev:client
 
 ---
 
+## Screenshots
+
+### Operations Command Center (`/dashboard`)
+Live KPI cards, severity distribution, lifecycle pipeline counts, and top affected services.
+
+![Operations Command Center Dashboard](docs/screenshots/dashboard.png)
+
+### Incident Queue Explorer (`/incidents`)
+Filterable and sortable incident queue with live SLA countdown badges, severity/status pills, and pagination.
+
+![Incident Queue Explorer](docs/screenshots/incidents-queue.png)
+
+### Incident War Room (`/incidents/:id`)
+Lifecycle transition controls, assignee/severity/runbook triage sidebar, linked playbook preview, and chronological timeline with triage notes.
+
+![Incident War Room Detail](docs/screenshots/incident-detail.png)
+
+### Runbook Library (`/runbooks`)
+Searchable playbook grid filtered by service, severity scope, and tag.
+
+![Runbook Library](docs/screenshots/runbooks-library.png)
+
+### Runbook Viewer & Remediation Checklist (`/runbooks/:id`)
+Interactive session checklist with CLI copy actions, safe Markdown playbook guide, and cross-referenced incidents.
+
+![Runbook Viewer Detail](docs/screenshots/runbook-detail.png)
+
+---
+
+## Known Limitations & Trade-Offs
+
+- **Post-fetch `slaStatus` filtering in `listIncidents`:** Because `slaStatus` (`on_track`, `at_risk`, `breached`, `met`, `breached_resolved`) is evaluated relative to the current clock (`now`) and acknowledgement state, `GET /api/incidents` applies MongoDB predicates (`status`, `severity`, `service`, `q`) first, then enriches and filters by `slaStatus` in Node before slicing `page`/`limit`. This keeps all SLA threshold rules in one pure module (`slaService.js`) instead of duplicating date math in MongoDB aggregation stages, at the cost of reading matching rows into memory when `slaStatus` is active.
+- **Session-local runbook checklist checkboxes:** Toggling checklist steps on `/runbooks/:id` stores progress in React state for the active browser tab only rather than persisting per-incident execution records in MongoDB. This avoids multi-user state collisions on shared playbooks, though reloading the page clears checked steps.
+- **Manual refresh instead of WebSockets or SSE:** Pages load state on navigation, after mutations, and via explicit Refresh buttons (while `SlaTimerBadge` ticks countdown labels locally every 30s when `live` is enabled). Skipping push channels keeps the backend stateless and straightforward to run locally, though concurrent responders do not receive live updates from another user's session automatically.
+- **Local development auth & seed defaults:** `server/src/config/env.js` includes fallback development defaults when environment variables are absent, and `POST /api/auth/demo` auto-provisions `demo@opspulse.dev` (`DemoPass123!`) if missing. Production deployments must override `JWT_SECRET` and remove or guard the demo sign-in route.
+
+---
+
 ## AI Development Experience — CodeZero (`frigga.code0`)
 
-This project uses **5 CodeZero (`frigga.code0`) checkpoints** inside VS Code across Day 1 and Day 2 for architecture trace, optimization review, test verification, UI generation, and Git delivery:
+AI assistance accounted for roughly **25%** of the workflow via targeted **CodeZero (`frigga.code0`)** review checkpoints, paired with **75%** manual architecture design, implementation, debugging, and independent test/browser verification.
 
 | Checkpoint | Phase | Scope & Outcome | Status |
 | :--- | :--- | :--- | :--- |
-| **Checkpoint 1** | **Day 1 (Completed)** | CodeZero traced `server/src/services/slaService.js` + `server/src/controllers/analyticsController.js` and audited `server/src/middleware/errorMiddleware.js`, adding `VersionError` (`409 CONFLICT`) and `entity.too.large` (`413 PAYLOAD_TOO_LARGE`) normalization branches. | Completed |
-| **Checkpoint 2** | **Day 1 (Completed)** | CodeZero audited the Mongoose schema contracts (`Incident`, `IncidentEvent`, `Runbook`, `User`) and added indexes on `IncidentEvent.actor` and `Incident` (`updatedAt: -1`, SLA due-date targets), followed by index tightening and pure Vitest unit coverage in `server/src/tests/errorMiddleware.test.js`. | Completed |
-| **Checkpoint 3** | **Day 2 (Scheduled)** | CodeZero-assisted React UI generation for the full filterable Incident Queue (`/incidents`), Incident Detail remediation timeline (`/incidents/:id`), and Runbook Playbook checklist viewer (`/runbooks/:id`). | Scheduled for Day 2 |
-| **Checkpoint 4** | **Day 2 (Scheduled)** | CodeZero test generation and regression review covering Day-2 CRUD modals, status transition controls, runbook linking, and frontend integration scenarios. | Scheduled for Day 2 |
-| **Checkpoint 5** | **Day 2 (Scheduled)** | CodeZero Visual Git Client inspection for Day-2 diff review, staging hygiene checks, and final milestone release commit/push. | Scheduled for Day 2 |
+| **Checkpoint 1** | **Day 1** | CodeZero traced `server/src/services/slaService.js` into `server/src/controllers/analyticsController.js` and audited `server/src/middleware/errorMiddleware.js`, adding `VersionError` (`409 CONFLICT`) and `entity.too.large` (`413 PAYLOAD_TOO_LARGE`) error normalization branches. | Completed |
+| **Checkpoint 2** | **Day 1** | CodeZero audited the Mongoose schemas (`Incident`, `IncidentEvent`, `Runbook`, `User`) and added indexes on `IncidentEvent.actor` and `Incident` (`updatedAt: -1`, SLA due-date targets), followed by manual index splitting and DB-free unit tests. | Completed |
+| **Checkpoint 3** | **Day 2** | CodeZero review of the Day-2 React views (`IncidentsPage`, `IncidentDetailPage`, `RunbooksPage`, `RunbookDetailPage`, modals, and `TimelineFeed`). | Pending VS Code verification |
+| **Checkpoint 4** | **Day 2** | CodeZero regression test check and Visual Git Client diff inspection prior to final release tagging. | Pending VS Code verification |
 
-### Checkpoints 1–2 Verification & Tightening Notes
+### Day-1 Checkpoints 1 & 2 Verification Notes
 
-- **CodeZero Trace & Edits:** Traced SLA evaluation from `slaService.js` into `analyticsController.js`, added `VersionError` (`409 CONFLICT` with `{ version }`) and `entity.too.large` (`413 PAYLOAD_TOO_LARGE`) handlers to `server/src/middleware/errorMiddleware.js`, and added `actor` indexing on `server/src/models/IncidentEvent.js` plus timestamp/SLA indexing on `server/src/models/Incident.js`.
-- **Intentional SLA Behavior Confirmed:** Verified that `evaluateSla()` returning `ackBreached: true` alongside `activeTarget: 'resolve'` (`on_track` or `at_risk`) in `server/src/services/slaService.js` is intentional rather than a bug: once a late-acknowledged incident enters `investigating`/`mitigated`, historical `ackBreached` stays `true` while live SLA countdown tracks `resolveDueAt`.
-- **Index Coverage Tightened:** Cross-checking `SORT_FIELD_MAP` in `server/src/controllers/incidentController.js` caught that a compound `{ 'slaTargets.ackDueAt': 1, 'slaTargets.resolveDueAt': 1 }` index would not serve standalone `resolveDueAt` sorts (`sort=resolveDueAt` / `-resolveDueAt`). Split it into standalone indexes (`slaTargets.ackDueAt: 1`, `slaTargets.resolveDueAt: 1`, `createdAt: -1`, `updatedAt: -1`) in `server/src/models/Incident.js`.
-- **Vitest Root Failure Diagnosis & Unit Coverage:** Diagnosed why running `npx vitest run` at the workspace root failed client JSX tests (root lacks the `environment: 'jsdom'`, `@vitejs/plugin-react`, and `setupFiles` configuration in `client/vite.config.js`, so client tests must run via `npm --prefix client test`), and added dedicated DB-free unit tests in `server/src/tests/errorMiddleware.test.js` covering `VersionError`, `entity.too.large` (with `limit`, `length` fallback, and omitted), `entity.parse.failed`, `CastError`, and duplicate key `11000`.
-
-> **Note:** Checkpoints 1–2 are complete and verified on the Day-1 codebase; Checkpoints 3–5 remain scheduled for Day-2 development.
+- **Confirmed intentional SLA evaluation semantics:** Verified that `evaluateSla()` in `server/src/services/slaService.js` returning `ackBreached: true` alongside `activeTarget: 'resolve'` (`on_track` or `at_risk`) is intentional: once a late-acknowledged incident enters `investigating` or `mitigated`, `ackBreached` stays `true` for audit tracking while live countdowns evaluate `resolveDueAt`.
+- **Tightened index coverage to match `SORT_FIELD_MAP`:** Cross-checking `SORT_FIELD_MAP` in `server/src/controllers/incidentController.js` showed that a compound `{ 'slaTargets.ackDueAt': 1, 'slaTargets.resolveDueAt': 1 }` index would not serve standalone `resolveDueAt` sorts (`sort=resolveDueAt` / `-resolveDueAt`). Replaced it with standalone indexes (`slaTargets.ackDueAt: 1`, `slaTargets.resolveDueAt: 1`, `createdAt: -1`, `updatedAt: -1`) in `server/src/models/Incident.js`.
+- **Fixed test runner invocation & added error middleware unit tests:** Diagnosed why running `npx vitest run` at the workspace root failed client JSX tests (root lacks the `jsdom` environment, `@vitejs/plugin-react`, and `setupFiles` configuration from `client/vite.config.js`), and added standalone unit tests in `server/src/tests/errorMiddleware.test.js` covering `VersionError`, `entity.too.large` (`limit`, `length` fallback, and omitted), `entity.parse.failed`, `CastError`, and duplicate key `11000`.

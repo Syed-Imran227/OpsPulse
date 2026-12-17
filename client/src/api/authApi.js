@@ -16,3 +16,7 @@ export async function getMe() {
   const data = await api.get('/auth/me');
   return data?.user ?? data;
 }
+
+export async function listUsers() {
+  return api.get('/auth/users');
+}
